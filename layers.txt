@@ -30,7 +30,7 @@ Base
  `      A      S      D      F      G            | RW    |         H      J      K      L      ;      '
 NUBS    Z      X      C      V      B            | prev  |         N      M      ,      .      /     NUHS
 RAlt   Super  Alt    Ctrl   Shift  NUM           | next  |        MOUSE  Shift  Ctrl   Alt    Super  RAlt
-               -     Esc    Space  RAISE  Tab    | play  | Enter  RAISE  Bksp   Del     =
+               -     Esc    RAISE  Space  Tab    | play  | Enter  Bksp   RAISE  Del     =
 
 roller: roll = volume, press = mute
 
@@ -44,7 +44,7 @@ Pause  ScrLk   .     Bri-   Bri+    .            | v     |         .     PgDn   
 Ins     .     Mute   Vol-   Vol+    .            | v     |        <-     down   up     ->     CapsWd  .
  .     Stop   Play   Prev   Next    .            | v     |         .     Home   End    Menu   Caps    .
  v      v      v      v      v      v            | v     |         v      v      v      v      v      v
-               v      .      .      v      .     | v     |  .      v      .      .      v
+               v      .      v      .      .     | v     |  .      .      v      .      v
 
 roller: v
 
