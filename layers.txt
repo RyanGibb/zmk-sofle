@@ -19,7 +19,7 @@ Getting to each layer
   Num     hold the left inner key
   Raise   hold either RAISE key on the bottom row
   Fn      hold Num and Raise together
-  Mouse   tap the right inner key (tap again to leave)
+  Mouse   hold the right inner key
   Game    hold Num, tap G (same again to leave)
   Sys     hold Num, tap S (tap S alone to leave)
 
@@ -77,8 +77,8 @@ roller: v
 F13 is the Dictate key.
 
 
-Mouse (toggle with right inner key)
------------------------------------
+Mouse (hold right inner key)
+----------------------------
  .      .      .      .      .      .            | ptr^  |         .      .      .      .      .      .
  .      .     MidBt  RgtBt  LftBt   .            | ptrv  |        ptr<   ptrv   ptr^   ptr>    .      .
  .      v      v      v      v      .            | ptr<  |        scr<   scrv   scr^   scr>    .      .
