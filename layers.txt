@@ -46,9 +46,10 @@ Ins    Stop   Play   Prev   Next    .            | v     |         .     Home   
  v      v      v      v      v      v            | v     |         v      v      v      v      v      v
                v      .      v      .      .     | v     |  .      .      v      .      v
 
-roller: v
+roller: roll = screen brightness, press = display toggle key
 
 Arrows are on H J K L. CapsWd = Caps Word, Caps = Caps Lock.
+The display toggle key does nothing until the desktop binds it (e.g. to DPMS off).
 
 
 Num (hold left inner key)
