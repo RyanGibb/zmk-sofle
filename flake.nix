@@ -31,7 +31,7 @@
       firmware = buildSplitKeyboard {
         name = "firmware";
 
-        src = nixpkgs.lib.sourceFilesBySuffices self [ ".board" ".cmake" ".conf" ".defconfig" ".dts" ".dtsi" ".json" ".keymap" ".overlay" ".shield" ".yml" "_defconfig" ];
+        src = nixpkgs.lib.sourceFilesBySuffices self [ ".board" ".c" ".cmake" ".conf" ".defconfig" ".dts" ".dtsi" ".h" ".json" ".keymap" ".overlay" ".shield" "CMakeLists.txt" ".yaml" ".yml" "Kconfig" "_defconfig" ];
 
         board = "nice_nano_v2";
         shield = "eyelash_sofle_%PART% nice_view";
