@@ -40,15 +40,16 @@ Joystick: FF = fast forward, RW = rewind, prev/next = track, play = play/pause.
 
 Raise (hold either RAISE key on the bottom row)
 -----------------------------------------------
-ScrLk   .      .     Bri-   Bri+    .            | v     |         .     PgDn   PgUp    .     PrtSc   .
-Pause   .     Mute   Vol-   Vol+    .            | v     |        <-     down   up     ->     CapsWd  .
-Ins    Stop   Play   Prev   Next    .            | v     |         .     Home   End    Menu   Caps    .
- v      v      v      v      v      v            | v     |         v      v      v      v      v      v
-               v      .      v      .      .     | v     |  .      .      v      .      v
+ScrLk   .      .     Bri-   Bri+    .            | zoom+ |         .     PgDn   PgUp    .     PrtSc   .
+Pause   .     Mute   Vol-   Vol+    .            | zoom- |        <-     down   up     ->     CapsWd  .
+Ins    Stop   Play   Prev   Next    .            | back  |         .     Home   End    Menu   Caps    .
+ v      v      v      v      v      v            | fwd   |         v      v      v      v      v      v
+               v      .      v      .      .     | zoom0 |  .      .      v      .      v
 
 roller: roll = screen brightness, press = display toggle key
 
 Arrows are on H J K L. CapsWd = Caps Word, Caps = Caps Lock.
+Joystick: zoom in/out (Ctrl with + and -), browser-style back/forward, press = reset zoom (Ctrl+0).
 The display toggle key does nothing until the desktop binds it (e.g. to DPMS off).
 
 
