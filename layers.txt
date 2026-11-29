@@ -40,9 +40,9 @@ Joystick: FF = fast forward, RW = rewind, prev/next = track, play = play/pause.
 
 Raise (hold either RAISE key on the bottom row)
 -----------------------------------------------
-Pause  ScrLk   .     Bri-   Bri+    .            | v     |         .     PgDn   PgUp    .     PrtSc   .
-Ins     .     Mute   Vol-   Vol+    .            | v     |        <-     down   up     ->     CapsWd  .
- .     Stop   Play   Prev   Next    .            | v     |         .     Home   End    Menu   Caps    .
+ScrLk   .      .     Bri-   Bri+    .            | v     |         .     PgDn   PgUp    .     PrtSc   .
+Pause   .     Mute   Vol-   Vol+    .            | v     |        <-     down   up     ->     CapsWd  .
+Ins    Stop   Play   Prev   Next    .            | v     |         .     Home   End    Menu   Caps    .
  v      v      v      v      v      v            | v     |         v      v      v      v      v      v
                v      .      v      .      .     | v     |  .      .      v      .      v
 

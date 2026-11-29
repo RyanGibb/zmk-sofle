@@ -133,9 +133,9 @@
         raise_layer {
             display-name = "Raise";
             bindings = <
-&kp PAUSE_BREAK  &kp SLCK    &none       &kp C_BRI_DN  &kp C_BRI_UP  &none     &trans    &none     &kp PG_DN  &kp PG_UP  &none      &kp PSCRN   &none
-&kp INS          &none       &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &none     &trans    &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &caps_word  &none
-&none            &kp C_STOP  &kp C_PP    &kp C_PREV    &kp C_NEXT    &none     &trans    &none     &kp HOME   &kp END    &kp K_APP  &kp CAPS    &none
+&kp SLCK         &none       &none       &kp C_BRI_DN  &kp C_BRI_UP  &none     &trans    &none     &kp PG_DN  &kp PG_UP  &none      &kp PSCRN   &none
+&kp PAUSE_BREAK  &none       &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &none     &trans    &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &caps_word  &none
+&kp INS          &kp C_STOP  &kp C_PP    &kp C_PREV    &kp C_NEXT    &none     &trans    &none     &kp HOME   &kp END    &kp K_APP  &kp CAPS    &none
 &trans           &trans      &trans      &trans        &trans        &trans    &trans    &trans    &trans     &trans     &trans     &trans      &trans
 &trans           &trans      &none       &trans        &none         &none     &trans    &none     &none      &trans     &none      &trans
             >;
