@@ -8,6 +8,8 @@ How to read the diagrams
   - Left block = left half, middle column = joystick, right block = right half.
   - The roller (left half) is listed under each diagram.
   - "Inner key" = the key on row 3 nearest the middle of the keyboard, one per half.
+  - Bottom row: the two keys beside the joystick column on each side are the thumb
+    keys; the other three sit under the ring, middle and index columns.
   - .   the key does nothing on this layer
   - v   the key does whatever the layer below does (normally Base)
 
@@ -24,11 +26,11 @@ Getting to each layer
 
 Base
 ----
- [     Q     W     E     R     T    | FF    |  Y     U     I     O     P     ]
- `     A     S     D     F     G    | RW    |  H     J     K     L     ;     '
-NUBS   Z     X     C     V     B    | prev  |  N     M     ,     .     /    NUHS
-RAlt  Super Alt   Ctrl  Shift NUM   | next  | MOUSE Shift Ctrl  Alt   Super RAlt
-            -     Esc   Space RAISE Tab | play  | Enter RAISE Bksp  Del   =
+ [      Q      W      E      R      T            | FF    |         Y      U      I      O      P      ]
+ `      A      S      D      F      G            | RW    |         H      J      K      L      ;      '
+NUBS    Z      X      C      V      B            | prev  |         N      M      ,      .      /     NUHS
+RAlt   Super  Alt    Ctrl   Shift  NUM           | next  |        MOUSE  Shift  Ctrl   Alt    Super  RAlt
+               -     Esc    Space  RAISE  Tab    | play  | Enter  RAISE  Bksp   Del     =
 
 roller: roll = volume, press = mute
 
@@ -38,11 +40,11 @@ Joystick: FF = fast forward, RW = rewind, prev/next = track, play = play/pause.
 
 Raise (hold either RAISE key on the bottom row)
 -----------------------------------------------
-Pause ScrLk  .    Bri-  Bri+   .    |  v    |  .    PgDn  PgUp   .    PrtSc  .
-Ins    .    Mute  Vol-  Vol+   .    |  v    |  <-   down  up     ->   CapsWd .
- .    Stop  Play  Prev  Next   .    |  v    |  .    Home  End   Menu  Caps   .
- v     v     v     v     v     v    |  v    |  v     v     v     v     v     v
-            v     .     .     v   .  |  v    |  .   v     .     .     v
+Pause  ScrLk   .     Bri-   Bri+    .            | v     |         .     PgDn   PgUp    .     PrtSc   .
+Ins     .     Mute   Vol-   Vol+    .            | v     |        <-     down   up     ->     CapsWd  .
+ .     Stop   Play   Prev   Next    .            | v     |         .     Home   End    Menu   Caps    .
+ v      v      v      v      v      v            | v     |         v      v      v      v      v      v
+               v      .      .      v      .     | v     |  .      v      .      .      v
 
 roller: v
 
@@ -51,11 +53,11 @@ Arrows are on H J K L. CapsWd = Caps Word, Caps = Caps Lock.
 
 Num (hold left inner key)
 -------------------------
- v     .     .     .     .     .    |  v    |  .     7     8     9     .     v
- .     .    SYS    .     .    GAME  |  v    |  .     4     5     6     .     .
- .     .     .     .     .     .    |  v    |  .     1     2     3     .     .
- v     v     v     v     v     v    |  v    |  v     0     v     v     v     v
-            v     v     v     v   v  |  v    |  v   v     v     v     v
+ v      .      .      .      .      .            | v     |         .      7      8      9      .      v
+ .      .     SYS     .      .     GAME          | v     |         .      4      5      6      .      .
+ .      .      .      .      .      .            | v     |         .      1      2      3      .      .
+ v      v      v      v      v      v            | v     |         v      0      v      v      v      v
+               v      v      v      v      v     | v     |  v      v      v      v      v
 
 roller: v
 
@@ -64,11 +66,11 @@ Shift + digit gives its symbol. SYS and GAME are toggles.
 
 Fn (hold Num + Raise)
 ---------------------
- .     .     .     .     .     .    |  v    |  .     F7    F8    F9    F10   .
- .     .     .     .     .     .    |  v    |  .     F4    F5    F6    F11   .
- .     .     .     .     .     .    |  v    |  .     F1    F2    F3    F12   F13
- v     v     v     v     v     v    |  v    |  v    Shift Ctrl  Alt   Super RAlt
-            v     v     v     v   v  |  v    |  v   v     v     v     v
+ .      .      .      .      .      .            | v     |         .     F7     F8     F9     F10     .
+ .      .      .      .      .      .            | v     |         .     F4     F5     F6     F11     .
+ .      .      .      .      .      .            | v     |         .     F1     F2     F3     F12    F13
+ v      v      v      v      v      v            | v     |         v     Shift  Ctrl   Alt    Super  RAlt
+               v      v      v      v      v     | v     |  v      v      v      v      v
 
 roller: v
 
@@ -77,11 +79,11 @@ F13 is the Dictate key.
 
 Mouse (toggle with right inner key)
 -----------------------------------
- .     .     .     .     .     .    | ptr^  |  .     .     .     .     .     .
- .     .    MidBt RgtBt LftBt  .    | ptrv  | ptr<  ptrv  ptr^  ptr>   .     .
- .     v     v     v     v     .    | ptr<  | scr<  scrv  scr^  scr>   .     .
- v     v     v     v     v     v    | ptr>  |  v     v     v     v     v     v
-            v     v     v     v   v  | LftBt |  v   v     v     v     v
+ .      .      .      .      .      .            | ptr^  |         .      .      .      .      .      .
+ .      .     MidBt  RgtBt  LftBt   .            | ptrv  |        ptr<   ptrv   ptr^   ptr>    .      .
+ .      v      v      v      v      .            | ptr<  |        scr<   scrv   scr^   scr>    .      .
+ v      v      v      v      v      v            | ptr>  |         v      v      v      v      v      v
+               v      v      v      v      v     | LftBt |  v      v      v      v      v
 
 roller: roll = scroll up/down, press = right button
 
@@ -90,11 +92,11 @@ ptr = move the pointer, scr = scroll. Z X C V stay live for cut/copy/paste.
 
 Game (toggle with Num + G)
 --------------------------
- v     v     v     v     v     v    |  v    |  v     v     v     v     v     v
- v     v     v     v     v     v    |  v    |  v     v     v     v     v     v
-Shift  v     v     v     v     v    |  v    |  v     v     v     v     v     v
-Ctrl   v     v     v    Space  v    |  v    |  v     v     v     v     v     v
-            v     v     v     v   v  |  v    |  v   v     v     v     v
+ v      v      v      v      v      v            | v     |         v      v      v      v      v      v
+ v      v      v      v      v      v            | v     |         v      v      v      v      v      v
+Shift   v      v      v      v      v            | v     |         v      v      v      v      v      v
+Ctrl    v      v      v     Space   v            | v     |         v      v      v      v      v      v
+               v      v      v      v      v     | v     |  v      v      v      v      v
 
 roller: v
 
@@ -103,11 +105,11 @@ Everything is Base except those three keys.
 
 Sys (toggle with Num + S; tap S to leave)
 -----------------------------------------
-Boot   .     .    SysRq Power  .    |  .    | BT1   BT2   BT3   BT4   BT5   Boot
-Off    .    SYS    .     .     .    |  .    |  .     .     .     .     .     .
-Reset  .     .     .     .     .    |  .    | USB   BLE    .   BTclr BTclrAll Reset
- v     v     v     v     v     v    |  .    |  v     v     v     v     v     v
-            .     .     .     .   .  |  .    |  .   .     .     .     .
+Boot    .      .     SysRq  Power   .            | .     |        BT1    BT2    BT3    BT4    BT5    Boot
+Off     .     SYS     .      .      .            | .     |         .      .      .      .      .      .
+Reset   .      .      .      .      .            | .     |        USB    BLE     .     BTclr  BTall  Reset
+ v      v      v      v      v      v            | .     |         v      v      v      v      v      v
+               .      .      .      .      .     | .     |  .      .      .      .      .
 
 roller: roll = v (volume), press = .
 
@@ -118,7 +120,7 @@ roller: roll = v (volume), press = .
   BT1-BT5    choose which of five paired devices to talk to
   USB / BLE  send keystrokes over the cable or over Bluetooth
   BTclr      forget the pairing in the current slot
-  BTclrAll   forget all five pairings
+  BTall      forget all five pairings
   SysRq      Linux magic SysRq key
   Power      system power key
   SYS        leave the Sys layer
