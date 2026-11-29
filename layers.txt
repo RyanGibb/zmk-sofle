@@ -15,7 +15,7 @@ Getting to each layer
 ---------------------
   Base    default
   Num     hold the left inner key
-  Raise   hold either outer bottom-row key
+  Raise   hold either RAISE key on the bottom row
   Fn      hold Num and Raise together
   Mouse   tap the right inner key (tap again to leave)
   Game    hold Num, tap G (same again to leave)
@@ -36,8 +36,8 @@ NUBS and NUHS are the two extra UK ISO keys (backslash/pipe and hash/tilde).
 Joystick: FF = fast forward, RW = rewind, prev/next = track, play = play/pause.
 
 
-Raise (hold either outer bottom-row key)
-----------------------------------------
+Raise (hold either RAISE key on the bottom row)
+-----------------------------------------------
 Pause ScrLk  .    Bri-  Bri+   .    |  v    |  .    PgDn  PgUp   .    PrtSc  .
 Ins    .    Mute  Vol-  Vol+   .    |  v    |  <-   down  up     ->   CapsWd .
  .    Stop  Play  Prev  Next   .    |  v    |  .    Home  End   Menu  Caps   .

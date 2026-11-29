@@ -100,7 +100,7 @@
 &kp GRAVE        &kp A     &kp S       &kp D      &kp F      &kp G      &kp C_RW      &kp H      &kp J      &kp K      &kp L     &kp SEMI   &kp SQT
 &kp NON_US_BSLH  &kp Z     &kp X       &kp C      &kp V      &kp B      &kp C_PREV    &kp N      &kp M      &kp COMMA  &kp DOT   &kp FSLH   &kp NON_US_HASH
 &kp RALT         &kp LGUI  &kp LALT    &kp LCTRL  &kp LSHFT  &mo NUM    &kp C_NEXT    &tog MOUSE &kp RSHFT  &kp RCTRL  &kp LALT  &kp RGUI   &kp RALT
-&kp C_MUTE       &mo RAISE  &kp MINUS  &kp SPACE  &kp TAB    &kp ESC    &kp C_PP      &kp DEL    &kp RET    &kp BSPC   &kp EQUAL  &mo RAISE
+&kp C_MUTE       &kp MINUS  &mo RAISE  &kp TAB    &kp SPACE  &kp ESC    &kp C_PP      &kp DEL    &kp BSPC   &kp RET    &mo RAISE  &kp EQUAL
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
