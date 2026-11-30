@@ -81,7 +81,7 @@ F13 is the Dictate key.
 Mouse (toggle with MOUSE on the bottom row)
 -------------------------------------------
  .      .      .      .      .      .            | ptr^  |         .      .      .      .      .      .
- .      .     MidBt  RgtBt  LftBt   .            | ptrv  |        ptr<   ptrv   ptr^   ptr>    .      .
+ .      .     LftBt  MidBt  RgtBt   .            | ptrv  |        ptr<   ptrv   ptr^   ptr>    .      .
  .      v      v      v      v      .            | ptr<  |        scr<   scrv   scr^   scr>    .      .
  v      v      v      v      v      v            | ptr>  |         v      v      v      v      v      v
                v      v      v      v      v     | LftBt |  v      v      v      v      v
