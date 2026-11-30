@@ -15,12 +15,12 @@ How to read the diagrams
 Getting to each layer
 ---------------------
   Base    default
-  Num     hold NUM on the bottom row (left)
   Raise   hold either RAISE key on the bottom row
-  Fn      hold Num and Raise together
-  Mouse   tap MOUSE on the bottom row (right); tap again to leave
-  Game    hold Num, tap G (same again to leave)
-  Sys     hold Num, tap S (tap S alone to leave)
+  Mouse   hold MOUSE on the bottom row (left)
+  Media   hold MEDIA on the bottom row (right)
+  Fn      hold Media and Raise together
+  Game    hold Media, tap G (same again to leave)
+  Sys     hold Media, tap T (tap T alone to leave)
 
 
 Base
@@ -29,7 +29,7 @@ Base
  `      A      S      D      F      G            | RW    |         H      J      K      L      ;      '
 NUBS    Z      X      C      V      B            | prev  |         N      M      ,      .      /     NUHS
 RAlt   Super  Alt    Ctrl   Shift  Space         | next  |        Bksp   Shift  Ctrl   Alt    Super  RAlt
-               -     NUM    Esc    RAISE  Tab    | play  | Enter  RAISE  Del    MOUSE   =
+              MOUSE   -     Esc    RAISE  Tab    | play  | Enter  RAISE  Del     =     MEDIA
 
 roller: roll = volume, press = mute
 
@@ -39,47 +39,48 @@ Joystick: FF = fast forward, RW = rewind, prev/next = track, play = play/pause.
 
 Raise (hold either RAISE key on the bottom row)
 -----------------------------------------------
-ScrLk   .      .     Bri-   Bri+    .            | zoom+ |         .     PgDn   PgUp    .     PrtSc   .
-Pause   .     Mute   Vol-   Vol+    .            | zoom- |        <-     down   up     ->     CapsWd  .
-Ins    Stop   Play   Prev   Next    .            | back  |         .     Home   End    Menu   Caps    .
- v      v      v      v      v      .            | fwd   |         .      v      v      v      v      v
+ScrLk   .      7      8      9      .            | zoom+ |         .     PgDn   PgUp    .     PrtSc   .
+Pause   .      4      5      6      .            | zoom- |        <-     down   up     ->     CapsWd  .
+Ins     .      1      2      3      .            | back  |         .     Home   End    Menu   Caps    .
+ v      v      v      v      v      0            | fwd   |         .      v      v      v      v      v
                v      v      v      v      .     | zoom0 |  .      v      v      v      v
 
 roller: roll = screen brightness, press = display toggle key
 
+Digits are on the left hand, with 0 on Space; Shift + digit gives its symbol.
 Arrows are on H J K L. CapsWd = Caps Word, Caps = Caps Lock.
 Joystick: zoom in/out (Ctrl with + and -), browser-style back/forward, press = reset zoom (Ctrl+0).
 The display toggle key does nothing until the desktop binds it (e.g. to DPMS off).
 
 
-Num (hold NUM on the bottom row)
---------------------------------
- v      .      .      .      .      .            | v     |         .      7      8      9      .      v
- .      .     SYS     .      .     GAME          | v     |         .      4      5      6      .      .
- .      .      .      .      .      .            | v     |         .      1      2      3      .      .
- v      v      v      v      v      v            | v     |         v      0      v      v      v      v
+Media (hold MEDIA on the bottom row)
+------------------------------------
+ v      .      .     Bri-   Bri+   SYS           | v     |         .      .      .      .      .      v
+ .      .     Mute   Vol-   Vol+   GAME          | v     |         .      .      .      .      .      .
+ .     Stop   Play   Prev   Next    .            | v     |         .      .      .      .      .      .
+ v      v      v      v      v      v            | v     |         v      v      v      v      v      v
                v      v      v      v      v     | v     |  v      v      v      v      v
 
 roller: v
 
-Shift + digit gives its symbol. SYS and GAME are toggles.
+Bri = screen brightness. SYS and GAME are toggles.
 
 
-Fn (hold Num + Raise)
----------------------
- .      .      .      .      .      .            | v     |         .     F7     F8     F9     F10     .
- .      .      .      .      .      .            | v     |         .     F4     F5     F6     F11     .
- .      .      .      .      .      .            | v     |         .     F1     F2     F3     F12    F13
- v      v      v      v      v      v            | v     |         v     Shift  Ctrl   Alt    Super  RAlt
+Fn (hold Media + Raise)
+-----------------------
+ .      .     F7     F8     F9     F13           | v     |         .      .      .      .      .      .
+ .      .     F4     F5     F6     F11           | v     |         .      .      .      .      .      .
+ .      .     F1     F2     F3     F12           | v     |         .      .      .      .      .      .
+ v      v      v      v      v     F10           | v     |         .      v      v      v      v      v
                v      v      v      v      v     | v     |  v      v      v      v      v
 
 roller: v
 
-F13 is the Dictate key.
+F1-F10 sit where the matching digits are on Raise. F13 is the Dictate key.
 
 
-Mouse (toggle with MOUSE on the bottom row)
--------------------------------------------
+Mouse (hold MOUSE on the bottom row)
+------------------------------------
  .      .      .      .      .      .            | ptr^  |         .      .      .      .      .      .
  .      .     LftBt  MidBt  RgtBt   .            | ptrv  |        ptr<   ptrv   ptr^   ptr>    .      .
  .      v      v      v      v      .            | ptr<  |        scr<   scrv   scr^   scr>    .      .
@@ -91,8 +92,8 @@ roller: roll = scroll up/down, press = right button
 ptr = move the pointer, scr = scroll. Z X C V stay live for cut/copy/paste.
 
 
-Game (toggle with Num + G)
---------------------------
+Game (toggle with Media + G)
+----------------------------
  v      v      v      v      v      v            | v     |         v      v      v      v      v      v
  v      v      v      v      v      v            | v     |         v      v      v      v      v      v
 Shift   v      v      v      v      v            | v     |         v      v      v      v      v      v
@@ -104,10 +105,10 @@ roller: v
 Everything is Base except those three keys.
 
 
-Sys (toggle with Num + S; tap S to leave)
------------------------------------------
-Boot    .      .     SysRq  Power   .            | .     |        BT1    BT2    BT3    BT4    BT5    Boot
-Off     .     SYS     .      .      .            | .     |         .      .      .      .      .      .
+Sys (toggle with Media + T; tap T to leave)
+-------------------------------------------
+Boot    .      .     SysRq  Power  SYS           | .     |        BT1    BT2    BT3    BT4    BT5    Boot
+Off     .      .      .      .      .            | .     |         .      .      .      .      .      .
 Reset   .      .      .      .      .            | .     |        USB    BLE     .     BTclr  BTall  Reset
  v      v      v      v      v      v            | .     |         v      v      v      v      v      v
                .      .      .      .      .     | .     |  .      .      .      .      .
