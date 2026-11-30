@@ -28,8 +28,8 @@ Base
  [      Q      W      E      R      T            | FF    |         Y      U      I      O      P      ]
  `      A      S      D      F      G            | RW    |         H      J      K      L      ;      '
 NUBS    Z      X      C      V      B            | prev  |         N      M      ,      .      /     NUHS
-RAlt   Super  Alt    Ctrl   Shift  Esc           | next  |        Del    Shift  Ctrl   Alt    Super  RAlt
-               -     NUM    Space  RAISE  Tab    | play  | Enter  RAISE  Bksp   MOUSE   =
+RAlt   Super  Alt    Ctrl   Shift  Space         | next  |        Bksp   Shift  Ctrl   Alt    Super  RAlt
+               -     NUM    Esc    RAISE  Tab    | play  | Enter  RAISE  Del    MOUSE   =
 
 roller: roll = volume, press = mute
 
@@ -42,8 +42,8 @@ Raise (hold either RAISE key on the bottom row)
 ScrLk   .      .     Bri-   Bri+    .            | zoom+ |         .     PgDn   PgUp    .     PrtSc   .
 Pause   .     Mute   Vol-   Vol+    .            | zoom- |        <-     down   up     ->     CapsWd  .
 Ins    Stop   Play   Prev   Next    .            | back  |         .     Home   End    Menu   Caps    .
- v      v      v      v      v      v            | fwd   |         v      v      v      v      v      v
-               v      v      .      v      .     | zoom0 |  .      v      .      v      v
+ v      v      v      v      v      .            | fwd   |         .      v      v      v      v      v
+               v      v      v      v      .     | zoom0 |  .      v      v      v      v
 
 roller: roll = screen brightness, press = display toggle key
 

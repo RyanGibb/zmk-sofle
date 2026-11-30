@@ -99,8 +99,8 @@
 &kp LBKT         &kp Q     &kp W       &kp E      &kp R      &kp T      &kp C_FF      &kp Y      &kp U      &kp I      &kp O     &kp P      &kp RBKT
 &kp GRAVE        &kp A     &kp S       &kp D      &kp F      &kp G      &kp C_RW      &kp H      &kp J      &kp K      &kp L     &kp SEMI   &kp SQT
 &kp NON_US_BSLH  &kp Z     &kp X       &kp C      &kp V      &kp B      &kp C_PREV    &kp N      &kp M      &kp COMMA  &kp DOT   &kp FSLH   &kp NON_US_HASH
-&kp RALT         &kp LGUI  &kp LALT    &kp LCTRL  &kp LSHFT  &kp ESC    &kp C_NEXT    &kp DEL    &kp RSHFT  &kp RCTRL  &kp LALT  &kp RGUI   &kp RALT
-&kp C_MUTE       &kp MINUS &mo NUM     &kp SPACE  &mo RAISE  &kp TAB    &kp C_PP      &kp RET    &mo RAISE  &kp BSPC   &tog MOUSE &kp EQUAL
+&kp RALT         &kp LGUI  &kp LALT    &kp LCTRL  &kp LSHFT  &kp SPACE  &kp C_NEXT    &kp BSPC   &kp RSHFT  &kp RCTRL  &kp LALT  &kp RGUI   &kp RALT
+&kp C_MUTE       &kp MINUS &mo NUM     &kp ESC    &mo RAISE  &kp TAB    &kp C_PP      &kp RET    &mo RAISE  &kp DEL    &tog MOUSE &kp EQUAL
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -136,8 +136,8 @@
 &kp SLCK         &none       &none       &kp C_BRI_DN  &kp C_BRI_UP  &none     &kp LC(PLUS)       &none     &kp PG_DN  &kp PG_UP  &none      &kp PSCRN   &none
 &kp PAUSE_BREAK  &none       &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &none     &kp LC(MINUS)      &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &caps_word  &none
 &kp INS          &kp C_STOP  &kp C_PP    &kp C_PREV    &kp C_NEXT    &none     &kp C_AC_BACK      &none     &kp HOME   &kp END    &kp K_APP  &kp CAPS    &none
-&trans           &trans      &trans      &trans        &trans        &trans    &kp C_AC_FORWARD   &trans    &trans     &trans     &trans     &trans      &trans
-&kp C_BKLT_TOG   &trans      &trans      &none         &trans        &none     &kp LC(N0)         &none     &trans     &none      &trans     &trans
+&trans           &trans      &trans      &trans        &trans        &none     &kp C_AC_FORWARD   &none     &trans     &trans     &trans     &trans      &trans
+&kp C_BKLT_TOG   &trans      &trans      &trans        &trans        &none     &kp LC(N0)         &none     &trans     &trans     &trans     &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_BRI_UP C_BRI_DN>;
