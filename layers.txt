@@ -7,7 +7,6 @@ How to read the diagrams
 ------------------------
   - Left block = left half, middle column = joystick, right block = right half.
   - The roller (left half) is listed under each diagram.
-  - "Inner key" = the key on row 3 nearest the middle of the keyboard, one per half.
   - Bottom row: the two keys beside the joystick column on each side are the thumb
     keys; the other three sit under the ring, middle and index columns.
   - .   the key does nothing on this layer
@@ -16,10 +15,10 @@ How to read the diagrams
 Getting to each layer
 ---------------------
   Base    default
-  Num     hold the left inner key
+  Num     hold NUM on the bottom row (left)
   Raise   hold either RAISE key on the bottom row
   Fn      hold Num and Raise together
-  Mouse   tap the right inner key (tap again to leave)
+  Mouse   tap MOUSE on the bottom row (right); tap again to leave
   Game    hold Num, tap G (same again to leave)
   Sys     hold Num, tap S (tap S alone to leave)
 
@@ -29,8 +28,8 @@ Base
  [      Q      W      E      R      T            | FF    |         Y      U      I      O      P      ]
  `      A      S      D      F      G            | RW    |         H      J      K      L      ;      '
 NUBS    Z      X      C      V      B            | prev  |         N      M      ,      .      /     NUHS
-RAlt   Super  Alt    Ctrl   Shift  NUM           | next  |        MOUSE  Shift  Ctrl   Alt    Super  RAlt
-               -     Esc    RAISE  Space  Tab    | play  | Enter  Bksp   RAISE  Del     =
+RAlt   Super  Alt    Ctrl   Shift  Esc           | next  |        Del    Shift  Ctrl   Alt    Super  RAlt
+               -     NUM    Space  RAISE  Tab    | play  | Enter  RAISE  Bksp   MOUSE   =
 
 roller: roll = volume, press = mute
 
@@ -44,7 +43,7 @@ ScrLk   .      .     Bri-   Bri+    .            | zoom+ |         .     PgDn   
 Pause   .     Mute   Vol-   Vol+    .            | zoom- |        <-     down   up     ->     CapsWd  .
 Ins    Stop   Play   Prev   Next    .            | back  |         .     Home   End    Menu   Caps    .
  v      v      v      v      v      v            | fwd   |         v      v      v      v      v      v
-               v      .      v      .      .     | zoom0 |  .      .      v      .      v
+               v      v      .      v      .     | zoom0 |  .      v      .      v      v
 
 roller: roll = screen brightness, press = display toggle key
 
@@ -53,8 +52,8 @@ Joystick: zoom in/out (Ctrl with + and -), browser-style back/forward, press = r
 The display toggle key does nothing until the desktop binds it (e.g. to DPMS off).
 
 
-Num (hold left inner key)
--------------------------
+Num (hold NUM on the bottom row)
+--------------------------------
  v      .      .      .      .      .            | v     |         .      7      8      9      .      v
  .      .     SYS     .      .     GAME          | v     |         .      4      5      6      .      .
  .      .      .      .      .      .            | v     |         .      1      2      3      .      .
@@ -79,8 +78,8 @@ roller: v
 F13 is the Dictate key.
 
 
-Mouse (toggle with right inner key)
------------------------------------
+Mouse (toggle with MOUSE on the bottom row)
+-------------------------------------------
  .      .      .      .      .      .            | ptr^  |         .      .      .      .      .      .
  .      .     MidBt  RgtBt  LftBt   .            | ptrv  |        ptr<   ptrv   ptr^   ptr>    .      .
  .      v      v      v      v      .            | ptr<  |        scr<   scrv   scr^   scr>    .      .
