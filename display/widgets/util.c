@@ -51,6 +51,31 @@ void draw_battery(lv_obj_t *canvas, const struct status_state *state) {
     }
 }
 
+// A bare Bluetooth rune in the top-right corner, filling the height of the
+// status strip. The font's own Bluetooth symbol is smaller and sits in an
+// oval, and lines drawn at this size come out lumpy, so it is a fixed bitmap:
+// one row per entry, most significant of the 12 bits on the left.
+#define BLUETOOTH_WIDTH 12
+
+static const uint16_t bluetooth_rows[] = {
+    0x060, 0x070, 0x078, 0x06c, 0xc66, 0x663, 0x366, 0x1ec, 0x0f8, 0x070,
+    0x070, 0x0f8, 0x1ec, 0x366, 0x663, 0xc66, 0x06c, 0x078, 0x070, 0x060,
+};
+
+void draw_bluetooth(lv_obj_t *canvas) {
+    lv_draw_rect_dsc_t rect_dsc;
+    init_rect_dsc(&rect_dsc, LVGL_FOREGROUND);
+
+    const int x0 = CANVAS_SIZE - BLUETOOTH_WIDTH - 1;
+    for (int y = 0; y < ARRAY_SIZE(bluetooth_rows); y++) {
+        for (int x = 0; x < BLUETOOTH_WIDTH; x++) {
+            if (bluetooth_rows[y] & BIT(BLUETOOTH_WIDTH - 1 - x)) {
+                lv_canvas_draw_rect(canvas, x0 + x, y, 1, 1, &rect_dsc);
+            }
+        }
+    }
+}
+
 void init_label_dsc(lv_draw_label_dsc_t *label_dsc, lv_color_t color, const lv_font_t *font,
                     lv_text_align_t align) {
     lv_draw_label_dsc_init(label_dsc);
