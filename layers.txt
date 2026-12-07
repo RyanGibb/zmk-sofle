@@ -18,7 +18,7 @@ Getting to each layer
   Raise   hold either RAISE key on the bottom row
   Mouse   hold MOUSE on the bottom row (left)
   Media   hold MEDIA on the bottom row (right)
-  Fn      hold Media and Raise together
+  Fun     hold Media and Raise together
   Game    hold Media, tap G (same again to leave)
   Sys     hold Media, tap T (tap T alone to leave)
 
@@ -66,8 +66,8 @@ roller: v
 Bri = screen brightness. SYS and GAME are toggles.
 
 
-Fn (hold Media + Raise)
------------------------
+Fun (hold Media + Raise)
+------------------------
  .      .     F7     F8     F9     F13           | v     |         .      .      .      .      .      .
  .      .     F4     F5     F6     F11           | v     |         .      .      .      .      .      .
  .      .     F1     F2     F3     F12           | v     |         .      .      .      .      .      .
