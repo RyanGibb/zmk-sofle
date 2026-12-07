@@ -92,8 +92,8 @@ Esc and Tab are on the left thumb keys.
 Nav (hold NAV)
 --------------
  .      .      .      .      .      .            | zoom+ |         .      .      .      .      .      .
-ScrLk  Ins     .      .      .      .            | zoom- |         .     PgDn   PgUp    .     PrtSc   .
-Pause   .     SYS    MEDIA  MOUSE  GAME          | back  |         <-    down    up     ->     .      .
+ .      .     Ins    ScrLk  Pause   .            | zoom- |         .     PgDn   PgUp    .     PrtSc   .
+ .      .     SYS    MEDIA  MOUSE  GAME          | back  |         <-    down    up     ->     .      .
 RAlt   Super  Alt    Ctrl   Shift   .            | fwd   |         .     Home   End    Menu    .      .
                v      v     (held)  v      v     | zoom0 | CapsWd  v     Caps    v      v
 
