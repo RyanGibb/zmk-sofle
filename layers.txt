@@ -3,114 +3,173 @@ Eyelash Sofle layers
 
 Reference for config/eyelash_sofle.keymap. Update this file when the keymap changes.
 
+This is a trial of a 3x6 layout with three thumb keys per side, as on a Corne.
+The top row is unused. The letters are on the three rows below it, and the thumb
+keys are the three innermost keys of the bottom row on each side.
+
 How to read the diagrams
 ------------------------
   - Left block = left half, middle column = joystick, right block = right half.
+  - The first line of each diagram is the unused top row.
   - The roller (left half) is listed under each diagram.
-  - Bottom row: the two keys beside the joystick column on each side are the thumb
-    keys; the other three sit under the ring, middle and index columns.
+  - Thumb keys, left to right: NAV, Space, MODL on the left half and
+    MODR, Backspace, NUM on the right half. MODL and MODR are the innermost
+    keys. The two outer keys of the bottom row on each side are off.
   - .   the key does nothing on this layer
   - v   the key does whatever the layer below does (normally Base)
 
 Getting to each layer
 ---------------------
   Base    default
-  Raise   hold either RAISE key on the bottom row
-  Mouse   hold MOUSE on the bottom row (left)
-  Media   hold MEDIA on the bottom row (right)
-  Fun     hold Media and Raise together
-  Game    hold Media, tap G (same again to leave)
-  Sys     hold Media, tap T (tap T alone to leave)
+  ModL    hold MODL (left thumb)
+  ModR    hold MODR (right thumb)
+  Nav     hold NAV (left thumb)
+  Num     hold NUM (right thumb)
+  Fun     hold NUM, then hold J
+  Mouse   hold NAV, tap F (same again to leave)
+  Media   hold NAV, tap D (same again to leave)
+  Game    hold NAV, tap G (same again to leave)
+  Sys     hold NAV, tap S (tap S alone to leave)
+
+Modifiers
+---------
+Whenever a thumb layer is held, the bottom letter row under that same hand is
+the modifier row: RAlt Super Alt Ctrl Shift on \ Z X C V for the left thumb
+(ModL, Nav), and Shift Ctrl Alt Super RAlt on M , . / # for the right thumb
+(ModR, Num). The other hand types the key.
+
+Keys that are on the opposite thumb while a layer is held
+---------------------------------------------------------
+  Enter   hold NAV, press MODR
+  Del     hold NAV, press NUM
+  Esc     hold NUM, press NAV
+  Tab     hold NUM, press MODL
 
 
 Base
 ----
- [      Q      W      E      R      T            | FF    |         Y      U      I      O      P      ]
- `      A      S      D      F      G            | RW    |         H      J      K      L      ;      '
-NUBS    Z      X      C      V      B            | prev  |         N      M      ,      .      /     NUHS
-RAlt   Super  Alt    Ctrl   Shift  Space         | next  |        Bksp   Shift  Ctrl   Alt    Super  RAlt
-              MOUSE   -     Esc    RAISE  Tab    | play  | Enter  RAISE  Del     =     MEDIA
+ .      .      .      .      .      .            | FF    |         .      .      .      .      .      .
+ [      Q      W      E      R      T            | RW    |         Y      U      I      O      P      ]
+ `      A      S      D      F      G            | prev  |         H      J      K      L      ;      '
+ \      Z      X      C      V      B            | next  |         N      M      ,      .      /      #
+               .      .     NAV    Space  MODL   | play  | MODR   Bksp   NUM     .      .
 
 roller: roll = volume, press = mute
 
-NUBS and NUHS are the two extra UK ISO keys (backslash/pipe and hash/tilde).
+\ and # are the two extra UK ISO keys (backslash/pipe and hash/tilde).
 Joystick: FF = fast forward, RW = rewind, prev/next = track, play = play/pause.
 
 
-Raise (hold either RAISE key on the bottom row)
------------------------------------------------
-ScrLk   .      7      8      9      .            | zoom+ |         .     PgDn   PgUp    .     PrtSc   .
-Pause   .      4      5      6      .            | zoom- |        <-     down   up     ->     CapsWd  .
-Ins     .      1      2      3      .            | back  |         .     Home   End    Menu   Caps    .
- v      v      v      v      v      0            | fwd   |         .      v      v      v      v      v
-               v      v      v      v      .     | zoom0 |  .      v      v      v      v
+ModL (hold MODL)
+----------------
+ v      v      v      v      v      v            | v     |         v      v      v      v      v      v
+ v      v      v      v      v      v            | v     |         v      v      v      v      v      v
+ v      v      v      v      v      v            | v     |         v      v      v      v      v      v
+RAlt   Super  Alt    Ctrl   Shift   v            | v     |         v      v      v      v      v      v
+               v      v      v      v     (held) | v     |  v      v      v      v      v
+
+roller: v
+
+
+ModR (hold MODR)
+----------------
+ v      v      v      v      v      v            | v     |         v      v      v      v      v      v
+ v      v      v      v      v      v            | v     |         v      v      v      v      v      v
+ v      v      v      v      v      v            | v     |         v      v      v      v      v      v
+ v      v      v      v      v      v            | v     |         v     Shift  Ctrl   Alt    Super  RAlt
+               v      v      v      v      v     | v     | (held)  v      v      v      v
+
+roller: v
+
+
+Nav (hold NAV)
+--------------
+ .      .      .      .      .      .            | zoom+ |         .      .      .      .      .      .
+ScrLk  Ins     .      .      .      .            | zoom- |         .     PgDn   PgUp    .     PrtSc   .
+Pause   .     SYS    MEDIA  MOUSE  GAME          | back  |         <-    down    up     ->    CapsWd  .
+RAlt   Super  Alt    Ctrl   Shift   .            | fwd   |         .     Home   End    Menu   Caps    .
+               v      v     (held)  v      v     | zoom0 | Enter   v     Del     v      v
 
 roller: roll = screen brightness, press = display toggle key
 
-Digits are on the left hand, with 0 on Space; Shift + digit gives its symbol.
 Arrows are on H J K L. CapsWd = Caps Word, Caps = Caps Lock.
+SYS, MEDIA, MOUSE and GAME are toggles.
 Joystick: zoom in/out (Ctrl with + and -), browser-style back/forward, press = reset zoom (Ctrl+0).
 The display toggle key does nothing until the desktop binds it (e.g. to DPMS off).
 
 
-Media (hold MEDIA on the bottom row)
-------------------------------------
- v      .      .     Bri-   Bri+   SYS           | v     |         .      .      .      .      .      v
- .      .     Mute   Vol-   Vol+   GAME          | v     |         .      .      .      .      .      .
- .     Stop   Play   Prev   Next    .            | v     |         .      .      .      .      .      .
- v      v      v      v      v      v            | v     |         v      v      v      v      v      v
-               v      v      v      v      v     | v     |  v      v      v      v      v
+Num (hold NUM)
+--------------
+ .      .      .      .      .      .            | v     |         .      .      .      .      .      .
+ v      .      7      8      9      .            | v     |         .      .      .      .      .      v
+ v      -      4      5      6      .            | v     |         .     FUN     .      .      .      v
+ v      =      1      2      3      .            | v     |         .     Shift  Ctrl   Alt    Super  RAlt
+               v      v     Esc     0     Tab    | v     |  v      v     (held)  v      v
 
 roller: v
 
-Bri = screen brightness. SYS and GAME are toggles.
+0 is on Space, - and = are on A and Z. The right-hand Shift with a digit, - or = gives its symbol.
+FUN is held to reach the function keys.
 
 
-Fun (hold Media + Raise)
-------------------------
- .      .     F7     F8     F9     F13           | v     |         .      .      .      .      .      .
- .      .     F4     F5     F6     F11           | v     |         .      .      .      .      .      .
- .      .     F1     F2     F3     F12           | v     |         .      .      .      .      .      .
- v      v      v      v      v     F10           | v     |         .      v      v      v      v      v
-               v      v      v      v      v     | v     |  v      v      v      v      v
+Fun (hold NUM, then hold J)
+---------------------------
+ .      .      .      .      .      .            | v     |         .      .      .      .      .      .
+ .      .      F7     F8     F9    F13           | v     |         .      .      .      .      .      .
+ .      .      F4     F5     F6    F11           | v     |         .     (held)  .      .      .      .
+ .      .      F1     F2     F3    F12           | v     |         .     Shift  Ctrl   Alt    Super  RAlt
+               v      v     Esc    F10    Tab    | v     |  v      v     (held)  v      v
 
 roller: v
 
-F1-F10 sit where the matching digits are on Raise. F13 is the Dictate key.
+F1-F10 sit where the matching digits are on Num. F13 is the Dictate key.
 
 
-Mouse (hold MOUSE on the bottom row)
-------------------------------------
+Mouse (toggle with NAV + F)
+---------------------------
  .      .      .      .      .      .            | ptr^  |         .      .      .      .      .      .
- .      .     LftBt  MidBt  RgtBt   .            | ptrv  |        ptr<   ptrv   ptr^   ptr>    .      .
- .      v      v      v      v      .            | ptr<  |        scr<   scrv   scr^   scr>    .      .
- v      v      v      v      v      v            | ptr>  |         v      v      v      v      v      v
+ .      .      .      .      .      .            | ptrv  |         .      .      .      .      .      .
+ .      .     LftBt  MidBt  RgtBt   .            | ptr<  |        ptr<   ptrv   ptr^   ptr>    .      .
+ .      v      v      v      v      .            | ptr>  |        scr<   scrv   scr^   scr>    .      .
                v      v      v      v      v     | LftBt |  v      v      v      v      v
 
 roller: roll = scroll up/down, press = right button
 
-ptr = move the pointer, scr = scroll. Z X C V stay live for cut/copy/paste.
+ptr = move the pointer, scr = scroll.
 
 
-Game (toggle with Media + G)
-----------------------------
+Media (toggle with NAV + D)
+---------------------------
  v      v      v      v      v      v            | v     |         v      v      v      v      v      v
- v      v      v      v      v      v            | v     |         v      v      v      v      v      v
-Shift   v      v      v      v      v            | v     |         v      v      v      v      v      v
-Ctrl    v      v      v     Space   v            | v     |         v      v      v      v      v      v
+ v      v      v     Bri-   Bri+    v            | v     |         v      v      v      v      v      v
+ v      v     Mute   Vol-   Vol+    v            | v     |         v      v      v      v      v      v
+ v     Stop   Play   Prev   Next    v            | v     |         v      v      v      v      v      v
                v      v      v      v      v     | v     |  v      v      v      v      v
 
 roller: v
 
-Everything is Base except those three keys.
+Bri = screen brightness. Everything else is Base.
 
 
-Sys (toggle with Media + T; tap T to leave)
--------------------------------------------
-Boot    .      .     SysRq  Power  SYS           | .     |        BT1    BT2    BT3    BT4    BT5    Boot
-Off     .      .      .      .      .            | .     |         .      .      .      .      .      .
+Game (toggle with NAV + G)
+--------------------------
+ v      v      v      v      v      v            | v     |         v      v      v      v      v      v
+ v      v      v      v      v      v            | v     |         v      v      v      v      v      v
+Shift   v      v      v      v      v            | v     |         v      v      v      v      v      v
+Ctrl    v      v      v      v      v            | v     |         v      v      v      v      v      v
+               v      v      v      v      v     | v     |  v      v      v      v      v
+
+roller: v
+
+Everything is Base except Shift and Ctrl on the outer column.
+
+
+Sys (toggle with NAV + S; tap S to leave)
+-----------------------------------------
+ .      .      .      .      .      .            | .     |         .      .      .      .      .      .
+Boot    .      .     SysRq  Power   .            | .     |        BT1    BT2    BT3    BT4    BT5    Boot
+Off     .     SYS     .      .      .            | .     |         .      .      .      .      .      .
 Reset   .      .      .      .      .            | .     |        USB    BLE     .     BTclr  BTall  Reset
- v      v      v      v      v      v            | .     |         v      v      v      v      v      v
                .      .      .      .      .     | .     |  .      .      .      .      .
 
 roller: roll = v (volume), press = .
