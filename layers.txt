@@ -38,12 +38,15 @@ the modifier row: RAlt Super Alt Ctrl Shift on \ Z X C V for the left thumb
 (ModL, Nav), and Shift Ctrl Alt Super RAlt on M , . / # for the right thumb
 (ModR, Num). The other hand types the key.
 
-Keys that are on the opposite thumb while a layer is held
----------------------------------------------------------
-  Enter   hold NAV, press MODR
-  Del     hold NAV, press NUM
-  Esc     hold NUM, press NAV
-  Tab     hold NUM, press MODL
+Enter, Del, Esc and Tab
+-----------------------
+While MODL or MODR is held, the other hand's two layer keys type these instead:
+  Enter   hold MODL, press MODR
+  Del     hold MODL, press NUM
+  Esc     hold MODR, press NAV
+  Tab     hold MODR, press MODL
+The letters are still Base under these holds, so e.g. Ctrl+Tab then Ctrl+W
+works without letting go.
 
 
 Base
@@ -66,9 +69,11 @@ ModL (hold MODL)
  v      v      v      v      v      v            | v     |         v      v      v      v      v      v
  v      v      v      v      v      v            | v     |         v      v      v      v      v      v
 RAlt   Super  Alt    Ctrl   Shift   v            | v     |         v      v      v      v      v      v
-               v      v      v      v     (held) | v     |  v      v      v      v      v
+               v      v      v      v     (held) | v     | Enter   v     Del     v      v
 
 roller: v
+
+Enter and Del are on the right thumb keys.
 
 
 ModR (hold MODR)
@@ -77,22 +82,24 @@ ModR (hold MODR)
  v      v      v      v      v      v            | v     |         v      v      v      v      v      v
  v      v      v      v      v      v            | v     |         v      v      v      v      v      v
  v      v      v      v      v      v            | v     |         v     Shift  Ctrl   Alt    Super  RAlt
-               v      v      v      v      v     | v     | (held)  v      v      v      v
+               v      v     Esc     v     Tab    | v     | (held)  v      v      v      v
 
 roller: v
+
+Esc and Tab are on the left thumb keys.
 
 
 Nav (hold NAV)
 --------------
  .      .      .      .      .      .            | zoom+ |         .      .      .      .      .      .
 ScrLk  Ins     .      .      .      .            | zoom- |         .     PgDn   PgUp    .     PrtSc   .
-Pause   .     SYS    MEDIA  MOUSE  GAME          | back  |         <-    down    up     ->    CapsWd  .
-RAlt   Super  Alt    Ctrl   Shift   .            | fwd   |         .     Home   End    Menu   Caps    .
-               v      v     (held)  v      v     | zoom0 | Enter   v     Del     v      v
+Pause   .     SYS    MEDIA  MOUSE  GAME          | back  |         <-    down    up     ->     .      .
+RAlt   Super  Alt    Ctrl   Shift   .            | fwd   |         .     Home   End    Menu    .      .
+               v      v     (held)  v      v     | zoom0 | CapsWd  v     Caps    v      v
 
 roller: roll = screen brightness, press = display toggle key
 
-Arrows are on H J K L. CapsWd = Caps Word, Caps = Caps Lock.
+Arrows are on H J K L. CapsWd = Caps Word (on the MODR key), Caps = Caps Lock (on the NUM key).
 SYS, MEDIA, MOUSE and GAME are toggles.
 Joystick: zoom in/out (Ctrl with + and -), browser-style back/forward, press = reset zoom (Ctrl+0).
 The display toggle key does nothing until the desktop binds it (e.g. to DPMS off).
@@ -104,7 +111,7 @@ Num (hold NUM)
  v      .      7      8      9      .            | v     |         .      .      .      .      .      v
  v      -      4      5      6      .            | v     |         .     FUN     .      .      .      v
  v      =      1      2      3      .            | v     |         .     Shift  Ctrl   Alt    Super  RAlt
-               v      v     Esc     0     Tab    | v     |  v      v     (held)  v      v
+               v      v      v      0      v     | v     |  v      v     (held)  v      v
 
 roller: v
 
@@ -118,7 +125,7 @@ Fun (hold NUM, then hold J)
  .      .      F7     F8     F9    F13           | v     |         .      .      .      .      .      .
  .      .      F4     F5     F6    F11           | v     |         .     (held)  .      .      .      .
  .      .      F1     F2     F3    F12           | v     |         .     Shift  Ctrl   Alt    Super  RAlt
-               v      v     Esc    F10    Tab    | v     |  v      v     (held)  v      v
+               v      v      v     F10     v     | v     |  v      v     (held)  v      v
 
 roller: v
 
