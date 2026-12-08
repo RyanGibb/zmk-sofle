@@ -178,7 +178,8 @@
             >;
         };
 
-        // Navigation on the right hand; Caps Word and Caps Lock on the right thumb keys.
+        // Navigation on the right hand; Compose, Caps Word and Caps Lock on the right
+        // thumb keys. Compose is sent as F14, which the desktop maps to Compose.
         nav_layer {
             display-name = "Nav";
             bindings = <
@@ -186,7 +187,7 @@
 &none           &none     &none     &none       &none       &none        &kp LC(MINUS)      &none     &kp PG_DN   &kp PG_UP  &kp INS    &kp PSCRN        &none
 &none           &kp LGUI  &kp LALT  &kp LCTRL   &kp LSHFT   &kp RALT     &kp C_AC_BACK      &kp LEFT  &kp DOWN    &kp UP     &kp RIGHT  &kp SLCK         &none
 &none           &none     &tog SYS  &tog MEDIA  &tog MOUSE  &tog GAME    &kp C_AC_FORWARD   &none     &kp HOME    &kp END    &kp K_APP  &kp PAUSE_BREAK  &none
-&kp C_BKLT_TOG  &trans    &trans    &trans      &trans      &trans       &kp LC(N0)         &trans    &caps_word  &kp CAPS   &trans     &trans
+&kp C_BKLT_TOG  &trans    &trans    &trans      &trans      &trans       &kp LC(N0)         &kp F14   &caps_word  &kp CAPS   &trans     &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_BRI_UP C_BRI_DN>;

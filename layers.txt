@@ -95,12 +95,14 @@ Nav (hold NAV)
  .      .      .      .      .                    .     PgDn   PgUp   Ins    PrtSc
 Super  Alt    Ctrl   Shift  RAlt                  <-    down    up     ->    ScrLk
  .     SYS    MEDIA  MOUSE  GAME                  .     Home   End    Menu   Pause
-                     (held)  v      v      v     CapsWd Caps
+                     (held)  v      v     Comp   CapsWd Caps
 
 roller: roll = screen brightness, press = display toggle key
 joystick: up/down = zoom in/out (Ctrl with + and -), left/right = back/forward, press = reset zoom (Ctrl+0)
 
 Arrows are on H J K L. CapsWd = Caps Word, Caps = Caps Lock.
+Comp = Compose: tap it, let go of NAV, then type the sequence (e.g. o c for ©).
+The keyboard sends F14 for it; the desktop has to map F14 to Compose.
 SYS, MEDIA, MOUSE and GAME are toggles.
 The display toggle key does nothing until the desktop binds it (e.g. to DPMS off).
 
