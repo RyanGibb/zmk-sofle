@@ -26,19 +26,20 @@ Getting to each layer
   ModR    hold MODR (right thumb)
   Nav     hold NAV (left thumb)
   Num     hold NUM (right thumb)
-  Fun     hold NUM, then hold J
-  Mouse   hold NAV, tap F (same again to leave)
-  Media   hold NAV, tap D (same again to leave)
-  Game    hold NAV, tap G (same again to leave)
+  Fun     hold NUM, then hold M
+  Mouse   hold NAV, tap V (same again to leave)
+  Media   hold NAV, tap C (same again to leave)
+  Game    hold NAV, tap B (same again to leave)
   GameNum hold GNUM (the MODL key) while Game is on
-  Sys     hold NAV, tap S (tap S alone to leave)
+  Sys     hold NAV, tap X (tap X alone to leave)
 
 Modifiers
 ---------
-Whenever a thumb layer is held, the bottom letter row under that same hand is
-the modifier row: Super Alt Ctrl Shift RAlt on Z X C V B for the left thumb
-(ModL, Nav), and RAlt Shift Ctrl Alt Super on N M , . / for the right thumb
-(ModR, Num). The other hand types the key.
+Whenever a thumb layer is held, the home row under that same hand is the
+modifier row: Super Alt Ctrl Shift RAlt on A S D F G for the left thumb
+(ModL, Nav), and RAlt Shift Ctrl Alt Super on H J K L ; for the right thumb
+(ModR, Num). The other rows of that hand still type, so e.g. Ctrl+C is the left
+thumb on MODL, D and C.
 
 Enter, Del, Esc and Tab
 -----------------------
@@ -55,7 +56,7 @@ Symbols
 The symbols that have no key on Base are on the left hand of Num:
   [ ` \   on Q A Z          ] #   on T B
   - ' =   on the three thumb keys (NAV, Space, MODL)
-With the right-hand Shift (M) they give { ¬ | } @ ~ _ +.
+With the right-hand Shift (J) they give { ¬ | } @ ~ _ +.
 
 
 Base
@@ -72,8 +73,8 @@ joystick: up = fast forward, down = rewind, left/right = previous/next track, pr
 ModL (hold MODL)
 ----------------
  v      v      v      v      v                    v      v      v      v      v
- v      v      v      v      v                    v      v      v      v      v
 Super  Alt    Ctrl   Shift  RAlt                  v      v      v      v      v
+ v      v      v      v      v                    v      v      v      v      v
                       v      v     (held) Enter   v     Del
 
 Enter and Del are on the right thumb keys.
@@ -82,8 +83,8 @@ Enter and Del are on the right thumb keys.
 ModR (hold MODR)
 ----------------
  v      v      v      v      v                    v      v      v      v      v
- v      v      v      v      v                    v      v      v      v      v
  v      v      v      v      v                   RAlt   Shift  Ctrl   Alt    Super
+ v      v      v      v      v                    v      v      v      v      v
                      Esc     v     Tab    (held)  v      v
 
 Esc and Tab are on the left thumb keys.
@@ -92,8 +93,8 @@ Esc and Tab are on the left thumb keys.
 Nav (hold NAV)
 --------------
  .     Ins    ScrLk  Pause   .                    .     PgDn   PgUp    .     PrtSc
- .     SYS    MEDIA  MOUSE  GAME                  <-    down    up     ->     .
-Super  Alt    Ctrl   Shift  RAlt                  .     Home   End    Menu    .
+Super  Alt    Ctrl   Shift  RAlt                  <-    down    up     ->     .
+ .     SYS    MEDIA  MOUSE  GAME                  .     Home   End    Menu    .
                      (held)  v      v     CapsWd  v     Caps
 
 roller: roll = screen brightness, press = display toggle key
@@ -107,25 +108,25 @@ The display toggle key does nothing until the desktop binds it (e.g. to DPMS off
 Num (hold NUM)
 --------------
  [      7      8      9      ]                    .      .      .      .      .
- `      4      5      6      0                    .     FUN     .      .      .
- \      1      2      3      #                   RAlt   Shift  Ctrl   Alt    Super
+ `      4      5      6      0                   RAlt   Shift  Ctrl   Alt    Super
+ \      1      2      3      #                    .     FUN     .      .      .
                       -      '      =      v      v     (held)
 
 \ and # are the two extra UK ISO keys (backslash/pipe and hash/tilde).
 FUN is held to reach the function keys.
 
 
-Fun (hold NUM, then hold J)
+Fun (hold NUM, then hold M)
 ---------------------------
  .      F7     F8     F9    F13                   .      .      .      .      .
- .      F4     F5     F6    F11                   .     (held)  .      .      .
- .      F1     F2     F3    F12                  RAlt   Shift  Ctrl   Alt    Super
+ .      F4     F5     F6    F11                  RAlt   Shift  Ctrl   Alt    Super
+ .      F1     F2     F3    F12                   .     (held)  .      .      .
                       -     F10     =      v      v     (held)
 
 F1-F9 sit where the matching digits are on Num; F10 is on Space. F13 is the Dictate key.
 
 
-Mouse (toggle with NAV + F)
+Mouse (toggle with NAV + V)
 ---------------------------
  .      .      .      .      .                    .      .      .      .      .
  .     LftBt  MidBt  RgtBt   .                   ptr<   ptrv   ptr^   ptr>    .
@@ -138,7 +139,7 @@ joystick: move the pointer, press = left button
 ptr = move the pointer, scr = scroll.
 
 
-Media (toggle with NAV + D)
+Media (toggle with NAV + C)
 ---------------------------
  v      v     Bri-   Bri+    v                    v      v      v      v      v
  v     Mute   Vol-   Vol+    v                    v      v      v      v      v
@@ -148,7 +149,7 @@ Stop   Play   Prev   Next    v                    v      v      v      v      v
 Bri = screen brightness. Everything else is Base.
 
 
-Game (toggle with NAV + G)
+Game (toggle with NAV + B)
 --------------------------
 Tab     Q      W      E      R                    v      v      v      v      v
 Shift   A      S      D      F                    v      v      v      v      v
@@ -175,11 +176,11 @@ Esc replaces Tab; Shift and Ctrl stay. Enter and Del are on the right thumb
 keys, as they are under ModL.
 
 
-Sys (toggle with NAV + S; tap S to leave)
+Sys (toggle with NAV + X; tap X to leave)
 -----------------------------------------
 Boot    .     SysRq  Power   .                   BT1    BT2    BT3    BT4    BT5
-Off    SYS     .      .      .                    .      .      .      .     Boot
-Reset   .      .      .      .                   USB    BLE    Reset  BTclr  BTall
+Off     .      .      .      .                    .      .      .      .     Boot
+Reset  SYS     .      .      .                   USB    BLE    Reset  BTclr  BTall
                       .      .      .      .      .      .
 
 roller: roll = volume, press does nothing
