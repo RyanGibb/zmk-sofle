@@ -54,8 +54,8 @@ works without letting go.
 Symbols
 -------
 The symbols that have no key on Base are on the left hand of Num:
-  [ ` \   on Q A Z          ] #   on T B
-  - ' =   on the three thumb keys (NAV, Space, MODL)
+  [ ` \   on Q A Z          ] ' #   on T G B
+  - =     on the NAV and MODL thumb keys, either side of 0 on Space
 With the right-hand Shift (J) they give { ¬ | } @ ~ _ +.
 
 
@@ -108,9 +108,9 @@ The display toggle key does nothing until the desktop binds it (e.g. to DPMS off
 Num (hold NUM)
 --------------
  [      7      8      9      ]                    .      .      .      .      .
- `      4      5      6      0                   RAlt   Shift  Ctrl   Alt    Super
+ `      4      5      6      '                   RAlt   Shift  Ctrl   Alt    Super
  \      1      2      3      #                    .     FUN     .      .      .
-                      -      '      =      v      v     (held)
+                      -      0      =      v      v     (held)
 
 \ and # are the two extra UK ISO keys (backslash/pipe and hash/tilde).
 FUN is held to reach the function keys.
@@ -123,7 +123,7 @@ Fun (hold NUM, then hold M)
  .      F1     F2     F3    F12                   .     (held)  .      .      .
                       -     F10     =      v      v     (held)
 
-F1-F9 sit where the matching digits are on Num; F10 is on Space. F13 is the Dictate key.
+F1-F9 sit where the matching digits are on Num, and F10 where 0 is, on Space. F13 is the Dictate key.
 
 
 Mouse (toggle with NAV + V)
