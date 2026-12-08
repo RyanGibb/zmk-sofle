@@ -3,18 +3,19 @@ Eyelash Sofle layers
 
 Reference for config/eyelash_sofle.keymap. Update this file when the keymap changes.
 
-This is a trial of a 3x6 layout with three thumb keys per side, as on a Corne.
-The top row is unused. The letters are on the three rows below it, and the thumb
-keys are the three innermost keys of the bottom row on each side.
+This is a trial of a 3x5 layout with three thumb keys per side, as on a
+five-column Corne. The diagrams show only those keys.
+
+On the Sofle they are the five inner columns of the second, third and fourth
+rows, and the three innermost keys of the bottom row. The top row, the outer
+columns and the two outer bottom-row keys on each side do nothing. The roller
+and the joystick are extras a Corne would not have; they are listed under each
+diagram.
 
 How to read the diagrams
 ------------------------
-  - Left block = left half, middle column = joystick, right block = right half.
-  - The first line of each diagram is the unused top row.
-  - The roller (left half) is listed under each diagram.
-  - Thumb keys, left to right: NAV, Space, MODL on the left half and
-    MODR, Backspace, NUM on the right half. MODL and MODR are the innermost
-    keys. The two outer keys of the bottom row on each side are off.
+  - Left block = left half, right block = right half, thumb keys underneath.
+  - Thumb keys, left to right: NAV, Space, MODL and MODR, Backspace, NUM.
   - .   the key does nothing on this layer
   - v   the key does whatever the layer below does (normally Base)
 
@@ -29,13 +30,14 @@ Getting to each layer
   Mouse   hold NAV, tap F (same again to leave)
   Media   hold NAV, tap D (same again to leave)
   Game    hold NAV, tap G (same again to leave)
+  GameNum hold GNUM (the MODL key) while Game is on
   Sys     hold NAV, tap S (tap S alone to leave)
 
 Modifiers
 ---------
 Whenever a thumb layer is held, the bottom letter row under that same hand is
-the modifier row: RAlt Super Alt Ctrl Shift on \ Z X C V for the left thumb
-(ModL, Nav), and Shift Ctrl Alt Super RAlt on M , . / # for the right thumb
+the modifier row: Super Alt Ctrl Shift RAlt on Z X C V B for the left thumb
+(ModL, Nav), and RAlt Shift Ctrl Alt Super on N M , . / for the right thumb
 (ModR, Num). The other hand types the key.
 
 Enter, Del, Esc and Tab
@@ -48,138 +50,140 @@ While MODL or MODR is held, the other hand's two layer keys type these instead:
 The letters are still Base under these holds, so e.g. Ctrl+Tab then Ctrl+W
 works without letting go.
 
+Symbols
+-------
+The symbols that have no key on Base are on the left hand of Num:
+  [ ` \   on Q A Z          ] #   on T B
+  - ' =   on the three thumb keys (NAV, Space, MODL)
+With the right-hand Shift (M) they give { ¬ | } @ ~ _ +.
+
 
 Base
 ----
- .      .      .      .      .      .            | FF    |         .      .      .      .      .      .
- [      Q      W      E      R      T            | RW    |         Y      U      I      O      P      ]
- `      A      S      D      F      G            | prev  |         H      J      K      L      ;      '
- \      Z      X      C      V      B            | next  |         N      M      ,      .      /      #
-               .      .     NAV    Space  MODL   | play  | MODR   Bksp   NUM     .      .
+ Q      W      E      R      T                    Y      U      I      O      P
+ A      S      D      F      G                    H      J      K      L      ;
+ Z      X      C      V      B                    N      M      ,      .      /
+                     NAV    Space  MODL   MODR   Bksp   NUM
 
 roller: roll = volume, press = mute
-
-\ and # are the two extra UK ISO keys (backslash/pipe and hash/tilde).
-Joystick: FF = fast forward, RW = rewind, prev/next = track, play = play/pause.
+joystick: up = fast forward, down = rewind, left/right = previous/next track, press = play/pause
 
 
 ModL (hold MODL)
 ----------------
- v      v      v      v      v      v            | v     |         v      v      v      v      v      v
- v      v      v      v      v      v            | v     |         v      v      v      v      v      v
- v      v      v      v      v      v            | v     |         v      v      v      v      v      v
-RAlt   Super  Alt    Ctrl   Shift   v            | v     |         v      v      v      v      v      v
-               v      v      v      v     (held) | v     | Enter   v     Del     v      v
-
-roller: v
+ v      v      v      v      v                    v      v      v      v      v
+ v      v      v      v      v                    v      v      v      v      v
+Super  Alt    Ctrl   Shift  RAlt                  v      v      v      v      v
+                      v      v     (held) Enter   v     Del
 
 Enter and Del are on the right thumb keys.
 
 
 ModR (hold MODR)
 ----------------
- v      v      v      v      v      v            | v     |         v      v      v      v      v      v
- v      v      v      v      v      v            | v     |         v      v      v      v      v      v
- v      v      v      v      v      v            | v     |         v      v      v      v      v      v
- v      v      v      v      v      v            | v     |         v     Shift  Ctrl   Alt    Super  RAlt
-               v      v     Esc     v     Tab    | v     | (held)  v      v      v      v
-
-roller: v
+ v      v      v      v      v                    v      v      v      v      v
+ v      v      v      v      v                    v      v      v      v      v
+ v      v      v      v      v                   RAlt   Shift  Ctrl   Alt    Super
+                     Esc     v     Tab    (held)  v      v
 
 Esc and Tab are on the left thumb keys.
 
 
 Nav (hold NAV)
 --------------
- .      .      .      .      .      .            | zoom+ |         .      .      .      .      .      .
- .      .     Ins    ScrLk  Pause   .            | zoom- |         .     PgDn   PgUp    .     PrtSc   .
- .      .     SYS    MEDIA  MOUSE  GAME          | back  |         <-    down    up     ->     .      .
-RAlt   Super  Alt    Ctrl   Shift   .            | fwd   |         .     Home   End    Menu    .      .
-               v      v     (held)  v      v     | zoom0 | CapsWd  v     Caps    v      v
+ .     Ins    ScrLk  Pause   .                    .     PgDn   PgUp    .     PrtSc
+ .     SYS    MEDIA  MOUSE  GAME                  <-    down    up     ->     .
+Super  Alt    Ctrl   Shift  RAlt                  .     Home   End    Menu    .
+                     (held)  v      v     CapsWd  v     Caps
 
 roller: roll = screen brightness, press = display toggle key
+joystick: up/down = zoom in/out (Ctrl with + and -), left/right = back/forward, press = reset zoom (Ctrl+0)
 
-Arrows are on H J K L. CapsWd = Caps Word (on the MODR key), Caps = Caps Lock (on the NUM key).
+Arrows are on H J K L. CapsWd = Caps Word, Caps = Caps Lock.
 SYS, MEDIA, MOUSE and GAME are toggles.
-Joystick: zoom in/out (Ctrl with + and -), browser-style back/forward, press = reset zoom (Ctrl+0).
 The display toggle key does nothing until the desktop binds it (e.g. to DPMS off).
 
 
 Num (hold NUM)
 --------------
- .      .      .      .      .      .            | v     |         .      .      .      .      .      .
- v      .      7      8      9      .            | v     |         .      .      .      .      .      v
- v      -      4      5      6      .            | v     |         .     FUN     .      .      .      v
- v      =      1      2      3      .            | v     |         .     Shift  Ctrl   Alt    Super  RAlt
-               v      v      v      0      v     | v     |  v      v     (held)  v      v
+ [      7      8      9      ]                    .      .      .      .      .
+ `      4      5      6      0                    .     FUN     .      .      .
+ \      1      2      3      #                   RAlt   Shift  Ctrl   Alt    Super
+                      -      '      =      v      v     (held)
 
-roller: v
-
-0 is on Space, - and = are on A and Z. The right-hand Shift with a digit, - or = gives its symbol.
+\ and # are the two extra UK ISO keys (backslash/pipe and hash/tilde).
 FUN is held to reach the function keys.
 
 
 Fun (hold NUM, then hold J)
 ---------------------------
- .      .      .      .      .      .            | v     |         .      .      .      .      .      .
- .      .      F7     F8     F9    F13           | v     |         .      .      .      .      .      .
- .      .      F4     F5     F6    F11           | v     |         .     (held)  .      .      .      .
- .      .      F1     F2     F3    F12           | v     |         .     Shift  Ctrl   Alt    Super  RAlt
-               v      v      v     F10     v     | v     |  v      v     (held)  v      v
+ .      F7     F8     F9    F13                   .      .      .      .      .
+ .      F4     F5     F6    F11                   .     (held)  .      .      .
+ .      F1     F2     F3    F12                  RAlt   Shift  Ctrl   Alt    Super
+                      -     F10     =      v      v     (held)
 
-roller: v
-
-F1-F10 sit where the matching digits are on Num. F13 is the Dictate key.
+F1-F9 sit where the matching digits are on Num; F10 is on Space. F13 is the Dictate key.
 
 
 Mouse (toggle with NAV + F)
 ---------------------------
- .      .      .      .      .      .            | ptr^  |         .      .      .      .      .      .
- .      .      .      .      .      .            | ptrv  |         .      .      .      .      .      .
- .      .     LftBt  MidBt  RgtBt   .            | ptr<  |        ptr<   ptrv   ptr^   ptr>    .      .
- .      v      v      v      v      .            | ptr>  |        scr<   scrv   scr^   scr>    .      .
-               v      v      v      v      v     | LftBt |  v      v      v      v      v
+ .      .      .      .      .                    .      .      .      .      .
+ .     LftBt  MidBt  RgtBt   .                   ptr<   ptrv   ptr^   ptr>    .
+ v      v      v      v      .                   scr<   scrv   scr^   scr>    .
+                      v      v      v      v      v      v
 
 roller: roll = scroll up/down, press = right button
+joystick: move the pointer, press = left button
 
 ptr = move the pointer, scr = scroll.
 
 
 Media (toggle with NAV + D)
 ---------------------------
- v      v      v      v      v      v            | v     |         v      v      v      v      v      v
- v      v      v     Bri-   Bri+    v            | v     |         v      v      v      v      v      v
- v      v     Mute   Vol-   Vol+    v            | v     |         v      v      v      v      v      v
- v     Stop   Play   Prev   Next    v            | v     |         v      v      v      v      v      v
-               v      v      v      v      v     | v     |  v      v      v      v      v
-
-roller: v
+ v      v     Bri-   Bri+    v                    v      v      v      v      v
+ v     Mute   Vol-   Vol+    v                    v      v      v      v      v
+Stop   Play   Prev   Next    v                    v      v      v      v      v
+                      v      v      v      v      v      v
 
 Bri = screen brightness. Everything else is Base.
 
 
 Game (toggle with NAV + G)
 --------------------------
- v      v      v      v      v      v            | v     |         v      v      v      v      v      v
- v      v      v      v      v      v            | v     |         v      v      v      v      v      v
-Shift   v      v      v      v      v            | v     |         v      v      v      v      v      v
-Ctrl    v      v      v      v      v            | v     |         v      v      v      v      v      v
-               v      v      v      v      v     | v     |  v      v      v      v      v
+Tab     Q      W      E      R                    v      v      v      v      v
+Shift   A      S      D      F                    v      v      v      v      v
+Ctrl    Z      X      C      V                    v      v      v      v      v
+                      v      v     GNUM    v      v      v
 
-roller: v
+For games played with the right hand on the mouse. The left hand's letters move
+one column outwards, so with the fingers on the usual home keys the pinky is on
+Shift and W A S D are under the ring, middle and index fingers. T, G and B are
+on GameNum. The right half is unchanged.
+MODL is replaced by GNUM, so the left-hand modifier row is not available;
+Shift and Ctrl are ordinary keys instead.
 
-Everything is Base except Shift and Ctrl on the outer column.
+
+GameNum (hold GNUM while Game is on)
+------------------------------------
+Esc     7      8      9      T                    v      v      v      v      v
+ v      4      5      6      G                    v      v      v      v      v
+ v      1      2      3      B                    v      v      v      v      v
+                      0      v     (held) Enter   v     Del
+
+Digits as on Num, with 0 on the NAV key. T, G and B are on their usual keys.
+Esc replaces Tab; Shift and Ctrl stay. Enter and Del are on the right thumb
+keys, as they are under ModL.
 
 
 Sys (toggle with NAV + S; tap S to leave)
 -----------------------------------------
- .      .      .      .      .      .            | .     |         .      .      .      .      .      .
-Boot    .      .     SysRq  Power   .            | .     |        BT1    BT2    BT3    BT4    BT5    Boot
-Off     .     SYS     .      .      .            | .     |         .      .      .      .      .      .
-Reset   .      .      .      .      .            | .     |        USB    BLE     .     BTclr  BTall  Reset
-               .      .      .      .      .     | .     |  .      .      .      .      .
+Boot    .     SysRq  Power   .                   BT1    BT2    BT3    BT4    BT5
+Off    SYS     .      .      .                    .      .      .      .     Boot
+Reset   .      .      .      .                   USB    BLE    Reset  BTclr  BTall
+                      .      .      .      .      .      .
 
-roller: roll = v (volume), press = .
+roller: roll = volume, press does nothing
+joystick: does nothing
 
   Boot       put that half into bootloader mode for flashing (acts on the half pressed)
   Reset      restart that half (acts on the half pressed)
