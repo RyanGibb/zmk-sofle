@@ -92,10 +92,10 @@ Esc and Tab are on the left thumb keys.
 
 Nav (hold NAV)
 --------------
- .     Ins    ScrLk  Pause   .                    .     PgDn   PgUp    .     PrtSc
-Super  Alt    Ctrl   Shift  RAlt                  <-    down    up     ->     .
- .     SYS    MEDIA  MOUSE  GAME                  .     Home   End    Menu    .
-                     (held)  v      v     CapsWd  v     Caps
+ .      .      .      .      .                    .     PgDn   PgUp   Ins    PrtSc
+Super  Alt    Ctrl   Shift  RAlt                  <-    down    up     ->    ScrLk
+ .     SYS    MEDIA  MOUSE  GAME                  .     Home   End    Menu   Pause
+                     (held)  v      v      v     CapsWd Caps
 
 roller: roll = screen brightness, press = display toggle key
 joystick: up/down = zoom in/out (Ctrl with + and -), left/right = back/forward, press = reset zoom (Ctrl+0)
