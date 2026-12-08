@@ -10,11 +10,11 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 
-// Trial of a 3x5 layout with three thumb keys per side (a five-column Corne).
-// Of the board's keys, only these are used: the five inner columns of the
-// second, third and fourth rows, and the three innermost keys of the bottom row:
+// Trial of a 3x6 layout with three thumb keys per side (a six-column Corne).
+// Of the board's keys, only these are used: the second, third and fourth rows,
+// and the three innermost keys of the bottom row:
 //   left:  NAV, Space, MODL        right: MODR, Backspace, NUM
-// The top row, the outer columns and the outer bottom-row keys are off.
+// The top row and the outer bottom-row keys are off.
 // Toggled layers sit below the held ones so the held ones still work on top.
 #define BASE  0
 #define GAME  1
@@ -94,26 +94,26 @@
         base_layer {
             display-name = "Base";
             bindings = <
-&none       &none   &none   &none    &none      &none      &kp C_FF      &none     &none     &none      &none    &none     &none
-&none       &kp Q   &kp W   &kp E    &kp R      &kp T      &kp C_RW      &kp Y     &kp U     &kp I      &kp O    &kp P     &none
-&none       &kp A   &kp S   &kp D    &kp F      &kp G      &kp C_PREV    &kp H     &kp J     &kp K      &kp L    &kp SEMI  &none
-&none       &kp Z   &kp X   &kp C    &kp V      &kp B      &kp C_NEXT    &kp N     &kp M     &kp COMMA  &kp DOT  &kp FSLH  &none
-&kp C_MUTE  &none   &none   &mo NAV  &kp SPACE  &mo MODL   &kp C_PP      &mo MODR  &kp BSPC  &mo NUM    &none    &none
+&none            &none   &none   &none    &none      &none      &kp C_FF      &none     &none     &none      &none    &none     &none
+&kp LBKT         &kp Q   &kp W   &kp E    &kp R      &kp T      &kp C_RW      &kp Y     &kp U     &kp I      &kp O    &kp P     &kp RBKT
+&kp GRAVE        &kp A   &kp S   &kp D    &kp F      &kp G      &kp C_PREV    &kp H     &kp J     &kp K      &kp L    &kp SEMI  &kp SQT
+&kp NON_US_BSLH  &kp Z   &kp X   &kp C    &kp V      &kp B      &kp C_NEXT    &kp N     &kp M     &kp COMMA  &kp DOT  &kp FSLH  &kp NON_US_HASH
+&kp C_MUTE       &none   &none   &mo NAV  &kp SPACE  &mo MODL   &kp C_PP      &mo MODR  &kp BSPC  &mo NUM    &none    &none
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // For games played with the right hand on the mouse: the left hand's letters
-        // move one column outwards so the pinky column is Tab, Shift and Ctrl.
+        // For games played with the right hand on the mouse: Tab, Shift and Ctrl on
+        // the outer column, and GameNum held from the MODL key.
         game_layer {
             display-name = "Game";
             bindings = <
-&trans  &trans     &trans  &trans  &trans  &trans      &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &kp TAB    &kp Q   &kp W   &kp E   &kp R       &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &kp LSHFT  &kp A   &kp S   &kp D   &kp F       &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &kp LCTRL  &kp Z   &kp X   &kp C   &kp V       &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans     &trans  &trans  &trans  &mo GNUM    &trans    &trans  &trans  &trans  &trans  &trans
+&trans     &trans  &trans  &trans  &trans  &trans      &trans    &trans  &trans  &trans  &trans  &trans  &trans
+&kp TAB    &trans  &trans  &trans  &trans  &trans      &trans    &trans  &trans  &trans  &trans  &trans  &trans
+&kp LSHFT  &trans  &trans  &trans  &trans  &trans      &trans    &trans  &trans  &trans  &trans  &trans  &trans
+&kp LCTRL  &trans  &trans  &trans  &trans  &trans      &trans    &trans  &trans  &trans  &trans  &trans  &trans
+&trans     &trans  &trans  &trans  &trans  &mo GNUM    &trans    &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -141,27 +141,28 @@
             >;
         };
 
-        // Held from the MODL key on the Game layer: digits as on Num, T G B on their
-        // usual keys, and Enter and Del on the right thumb keys as under ModL.
+        // Held from the MODL key on the Game layer: digits as on Num, Esc in place of
+        // Tab, and Enter and Del on the right thumb keys as under ModL.
         gnum_layer {
             display-name = "GameNum";
             bindings = <
-&trans  &trans   &trans  &trans  &trans  &trans    &trans    &trans   &trans  &trans   &trans  &trans  &trans
-&trans  &kp ESC  &kp N7  &kp N8  &kp N9  &kp T     &trans    &trans   &trans  &trans   &trans  &trans  &trans
-&trans  &trans   &kp N4  &kp N5  &kp N6  &kp G     &trans    &trans   &trans  &trans   &trans  &trans  &trans
-&trans  &trans   &kp N1  &kp N2  &kp N3  &kp B     &trans    &trans   &trans  &trans   &trans  &trans  &trans
-&trans  &trans   &trans  &kp N0  &trans  &trans    &trans    &kp RET  &trans  &kp DEL  &trans  &trans
+&trans   &trans  &trans  &trans  &trans  &trans    &trans    &trans   &trans  &trans   &trans  &trans  &trans
+&kp ESC  &trans  &kp N7  &kp N8  &kp N9  &trans    &trans    &trans   &trans  &trans   &trans  &trans  &trans
+&trans   &trans  &kp N4  &kp N5  &kp N6  &trans    &trans    &trans   &trans  &trans   &trans  &trans  &trans
+&trans   &trans  &kp N1  &kp N2  &kp N3  &trans    &trans    &trans   &trans  &trans   &trans  &trans  &trans
+&trans   &trans  &trans  &kp N0  &trans  &trans    &trans    &kp RET  &trans  &kp DEL  &trans  &trans
             >;
         };
 
-        // The home row under the holding hand becomes the modifiers, and the
-        // other hand's two layer keys become Enter and Del (ModL) or Esc and Tab (ModR).
+        // The home row under the holding hand becomes the modifiers, with RAlt on the
+        // outer column, and the other hand's two layer keys become Enter and Del
+        // (ModL) or Esc and Tab (ModR).
         modl_layer {
             display-name = "ModL";
             bindings = <
 &trans  &trans    &trans    &trans     &trans     &trans      &trans    &trans   &trans  &trans   &trans  &trans  &trans
 &trans  &trans    &trans    &trans     &trans     &trans      &trans    &trans   &trans  &trans   &trans  &trans  &trans
-&trans  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp RALT    &trans    &trans   &trans  &trans   &trans  &trans  &trans
+&kp RALT  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &trans    &trans    &trans   &trans  &trans   &trans  &trans  &trans
 &trans  &trans    &trans    &trans     &trans     &trans      &trans    &trans   &trans  &trans   &trans  &trans  &trans
 &trans  &trans    &trans    &trans     &trans     &trans      &trans    &kp RET  &trans  &kp DEL  &trans  &trans
             >;
@@ -172,7 +173,7 @@
             bindings = <
 &trans  &trans  &trans  &trans    &trans  &trans      &trans    &trans    &trans     &trans     &trans    &trans    &trans
 &trans  &trans  &trans  &trans    &trans  &trans      &trans    &trans    &trans     &trans     &trans    &trans    &trans
-&trans  &trans  &trans  &trans    &trans  &trans      &trans    &kp RALT  &kp RSHFT  &kp RCTRL  &kp LALT  &kp RGUI  &trans
+&trans  &trans  &trans  &trans    &trans  &trans      &trans    &trans    &kp RSHFT  &kp RCTRL  &kp LALT  &kp RGUI  &kp RALT
 &trans  &trans  &trans  &trans    &trans  &trans      &trans    &trans    &trans     &trans     &trans    &trans    &trans
 &trans  &trans  &trans  &kp ESC   &trans  &kp TAB     &trans    &trans    &trans     &trans     &trans    &trans
             >;
@@ -185,7 +186,7 @@
             bindings = <
 &none           &none     &none     &none       &none       &none        &kp LC(PLUS)       &none     &none       &none      &none      &none            &none
 &none           &none     &none     &none       &none       &none        &kp LC(MINUS)      &none     &kp PG_DN   &kp PG_UP  &kp INS    &kp PSCRN        &none
-&none           &kp LGUI  &kp LALT  &kp LCTRL   &kp LSHFT   &kp RALT     &kp C_AC_BACK      &kp LEFT  &kp DOWN    &kp UP     &kp RIGHT  &kp SLCK         &none
+&kp RALT        &kp LGUI  &kp LALT  &kp LCTRL   &kp LSHFT   &none        &kp C_AC_BACK      &kp LEFT  &kp DOWN    &kp UP     &kp RIGHT  &kp SLCK         &none
 &none           &none     &tog SYS  &tog MEDIA  &tog MOUSE  &tog GAME    &kp C_AC_FORWARD   &none     &kp HOME    &kp END    &kp K_APP  &kp PAUSE_BREAK  &none
 &kp C_BKLT_TOG  &trans    &trans    &trans      &trans      &trans       &kp LC(N0)         &kp F14   &caps_word  &kp CAPS   &trans     &trans
             >;
@@ -193,16 +194,16 @@
             sensor-bindings = <&inc_dec_kp C_BRI_UP C_BRI_DN>;
         };
 
-        // Digits on the left hand with the symbols that were on the outer columns
-        // around them; -, 0 and = on the left thumb keys.
+        // Digits on the left hand; -, 0 and = on the left thumb keys. The outer
+        // columns stay as on Base, apart from RAlt.
         num_layer {
             display-name = "Num";
             bindings = <
-&none   &none             &none   &none      &none   &none               &trans    &none     &none      &none      &none     &none     &none
-&none   &kp LBKT          &kp N7  &kp N8     &kp N9  &kp RBKT            &trans    &none     &none      &none      &none     &none     &none
-&none   &kp GRAVE         &kp N4  &kp N5     &kp N6  &kp SQT             &trans    &kp RALT  &kp RSHFT  &kp RCTRL  &kp LALT  &kp RGUI  &none
-&none   &kp NON_US_BSLH   &kp N1  &kp N2     &kp N3  &kp NON_US_HASH     &trans    &none     &mo FUN    &none      &none     &none     &none
-&trans  &trans            &trans  &kp MINUS  &kp N0  &kp EQUAL           &trans    &trans    &trans     &trans     &trans    &trans
+&none   &none   &none   &none      &none   &none        &trans    &none     &none      &none      &none     &none     &none
+&trans  &none   &kp N7  &kp N8     &kp N9  &none        &trans    &none     &none      &none      &none     &none     &trans
+&trans  &none   &kp N4  &kp N5     &kp N6  &none        &trans    &none     &kp RSHFT  &kp RCTRL  &kp LALT  &kp RGUI  &kp RALT
+&trans  &none   &kp N1  &kp N2     &kp N3  &none        &trans    &none     &mo FUN    &none      &none     &none     &trans
+&trans  &trans  &trans  &kp MINUS  &kp N0  &kp EQUAL    &trans    &trans    &trans     &trans     &trans    &trans
             >;
         };
 
@@ -212,7 +213,7 @@
             bindings = <
 &none   &none   &none   &none   &none    &none      &trans    &none   &none   &none   &none   &none   &none
 &none   &none   &kp F7  &kp F8  &kp F9   &kp F13    &trans    &none   &none   &none   &none   &none   &none
-&none   &none   &kp F4  &kp F5  &kp F6   &kp F11    &trans    &trans  &trans  &trans  &trans  &trans  &none
+&none   &none   &kp F4  &kp F5  &kp F6   &kp F11    &trans    &none   &trans  &trans  &trans  &trans  &trans
 &none   &none   &kp F1  &kp F2  &kp F3   &kp F12    &trans    &none   &trans  &none   &none   &none   &none
 &trans  &trans  &trans  &trans  &kp F10  &trans     &trans    &trans  &trans  &trans  &trans  &trans
             >;
@@ -221,11 +222,11 @@
         sys_layer {
             display-name = "Sys";
             bindings = <
-&none   &none        &none     &none       &none        &none     &none    &none         &none         &none         &none         &none           &none
-&none   &bootloader  &none     &kp SYSREQ  &kp K_POWER  &none     &none    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &none
-&none   &soft_off    &none     &none       &none        &none     &none    &none         &none         &none         &none         &bootloader     &none
-&none   &sys_reset   &tog SYS  &none       &none        &none     &none    &out OUT_USB  &out OUT_BLE  &sys_reset    &bt BT_CLR    &bt BT_CLR_ALL  &none
-&none   &none        &none     &none       &none        &none     &none    &none         &none         &none         &none         &none
+&none        &none   &none     &none       &none        &none     &none    &none         &none         &none         &none         &none           &none
+&bootloader  &none   &none     &kp SYSREQ  &kp K_POWER  &none     &none    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &bootloader
+&soft_off    &none   &none     &none       &none        &none     &none    &none         &none         &none         &none         &none           &none
+&sys_reset   &none   &tog SYS  &none       &none        &none     &none    &out OUT_USB  &out OUT_BLE  &none         &bt BT_CLR    &bt BT_CLR_ALL  &sys_reset
+&none        &none   &none     &none       &none        &none     &none    &none         &none         &none         &none         &none
             >;
         };
     };
