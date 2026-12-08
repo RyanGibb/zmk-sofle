@@ -3,14 +3,13 @@ Eyelash Sofle layers
 
 Reference for config/eyelash_sofle.keymap. Update this file when the keymap changes.
 
-This is a trial of a 3x5 layout with three thumb keys per side, as on a
-five-column Corne. The diagrams show only those keys.
+This is a trial of a 3x6 layout with three thumb keys per side, as on a
+six-column Corne. The diagrams show only those keys.
 
-On the Sofle they are the five inner columns of the second, third and fourth
-rows, and the three innermost keys of the bottom row. The top row, the outer
-columns and the two outer bottom-row keys on each side do nothing. The roller
-and the joystick are extras a Corne would not have; they are listed under each
-diagram.
+On the Sofle they are the second, third and fourth rows, and the three innermost
+keys of the bottom row. The top row and the two outer bottom-row keys on each
+side do nothing. The roller and the joystick are extras a Corne would not have;
+they are listed under each diagram.
 
 How to read the diagrams
 ------------------------
@@ -36,8 +35,8 @@ Getting to each layer
 Modifiers
 ---------
 Whenever a thumb layer is held, the home row under that same hand is the
-modifier row: Super Alt Ctrl Shift RAlt on A S D F G for the left thumb
-(ModL, Nav), and RAlt Shift Ctrl Alt Super on H J K L ; for the right thumb
+modifier row: RAlt Super Alt Ctrl Shift on ` A S D F for the left thumb
+(ModL, Nav), and Shift Ctrl Alt Super RAlt on J K L ; ' for the right thumb
 (ModR, Num). The other rows of that hand still type, so e.g. Ctrl+C is the left
 thumb on MODL, D and C.
 
@@ -53,49 +52,53 @@ works without letting go.
 
 Symbols
 -------
-The symbols that have no key on Base are on the left hand of Num:
-  [ ` \   on Q A Z          ] ' #   on T G B
-  - =     on the NAV and MODL thumb keys, either side of 0 on Space
-With the right-hand Shift (J) they give { ¬ | } @ ~ _ +.
+The outer columns of Base hold the symbols: [ ` \ on the left and ] ' # on the
+right. With Shift from the other hand they give { ¬ | and } @ ~.
+- and = are on Num, on the NAV and MODL thumb keys either side of 0 on Space;
+with the right-hand Shift (J) they give _ and +.
+The outer columns still type under Num (apart from RAlt on the ' key), so e.g.
+[0] needs no letting go.
 
 
 Base
 ----
- Q      W      E      R      T                    Y      U      I      O      P
- A      S      D      F      G                    H      J      K      L      ;
- Z      X      C      V      B                    N      M      ,      .      /
-                     NAV    Space  MODL   MODR   Bksp   NUM
+ [      Q      W      E      R      T                    Y      U      I      O      P      ]
+ `      A      S      D      F      G                    H      J      K      L      ;      '
+ \      Z      X      C      V      B                    N      M      ,      .      /      #
+                            NAV    Space  MODL   MODR   Bksp   NUM
 
 roller: roll = volume, press = mute
 joystick: up = fast forward, down = rewind, left/right = previous/next track, press = play/pause
 
+\ and # are the two extra UK ISO keys (backslash/pipe and hash/tilde).
+
 
 ModL (hold MODL)
 ----------------
- v      v      v      v      v                    v      v      v      v      v
-Super  Alt    Ctrl   Shift  RAlt                  v      v      v      v      v
- v      v      v      v      v                    v      v      v      v      v
-                      v      v     (held) Enter   v     Del
+ v      v      v      v      v      v                    v      v      v      v      v      v
+RAlt   Super  Alt    Ctrl   Shift   v                    v      v      v      v      v      v
+ v      v      v      v      v      v                    v      v      v      v      v      v
+                             v      v     (held) Enter   v     Del
 
 Enter and Del are on the right thumb keys.
 
 
 ModR (hold MODR)
 ----------------
- v      v      v      v      v                    v      v      v      v      v
- v      v      v      v      v                   RAlt   Shift  Ctrl   Alt    Super
- v      v      v      v      v                    v      v      v      v      v
-                     Esc     v     Tab    (held)  v      v
+ v      v      v      v      v      v                    v      v      v      v      v      v
+ v      v      v      v      v      v                    v     Shift  Ctrl   Alt    Super  RAlt
+ v      v      v      v      v      v                    v      v      v      v      v      v
+                            Esc     v     Tab    (held)  v      v
 
 Esc and Tab are on the left thumb keys.
 
 
 Nav (hold NAV)
 --------------
- .      .      .      .      .                    .     PgDn   PgUp   Ins    PrtSc
-Super  Alt    Ctrl   Shift  RAlt                  <-    down    up     ->    ScrLk
- .     SYS    MEDIA  MOUSE  GAME                  .     Home   End    Menu   Pause
-                     (held)  v      v     Comp   CapsWd Caps
+ .      .      .      .      .      .                    .     PgDn   PgUp   Ins    PrtSc   .
+RAlt   Super  Alt    Ctrl   Shift   .                    <-    down    up     ->    ScrLk   .
+ .      .     SYS    MEDIA  MOUSE  GAME                  .     Home   End    Menu   Pause   .
+                            (held)  v      v     Comp   CapsWd Caps
 
 roller: roll = screen brightness, press = display toggle key
 joystick: up/down = zoom in/out (Ctrl with + and -), left/right = back/forward, press = reset zoom (Ctrl+0)
@@ -109,31 +112,31 @@ The display toggle key does nothing until the desktop binds it (e.g. to DPMS off
 
 Num (hold NUM)
 --------------
- [      7      8      9      ]                    .      .      .      .      .
- `      4      5      6      '                   RAlt   Shift  Ctrl   Alt    Super
- \      1      2      3      #                    .     FUN     .      .      .
-                      -      0      =      v      v     (held)
+ v      .      7      8      9      .                    .      .      .      .      .      v
+ v      .      4      5      6      .                    .     Shift  Ctrl   Alt    Super  RAlt
+ v      .      1      2      3      .                    .     FUN     .      .      .      v
+                             -      0      =      v      v     (held)
 
-\ and # are the two extra UK ISO keys (backslash/pipe and hash/tilde).
-FUN is held to reach the function keys.
+The outer columns are as on Base, apart from RAlt. FUN is held to reach the
+function keys.
 
 
 Fun (hold NUM, then hold M)
 ---------------------------
- .      F7     F8     F9    F13                   .      .      .      .      .
- .      F4     F5     F6    F11                  RAlt   Shift  Ctrl   Alt    Super
- .      F1     F2     F3    F12                   .     (held)  .      .      .
-                      -     F10     =      v      v     (held)
+ .      .      F7     F8     F9    F13                   .      .      .      .      .      .
+ .      .      F4     F5     F6    F11                   .     Shift  Ctrl   Alt    Super  RAlt
+ .      .      F1     F2     F3    F12                   .     (held)  .      .      .      .
+                             -     F10     =      v      v     (held)
 
 F1-F9 sit where the matching digits are on Num, and F10 where 0 is, on Space. F13 is the Dictate key.
 
 
 Mouse (toggle with NAV + V)
 ---------------------------
- .      .      .      .      .                    .      .      .      .      .
- .     LftBt  MidBt  RgtBt   .                   ptr<   ptrv   ptr^   ptr>    .
- v      v      v      v      .                   scr<   scrv   scr^   scr>    .
-                      v      v      v      v      v      v
+ .      .      .      .      .      .                    .      .      .      .      .      .
+ .      .     LftBt  MidBt  RgtBt   .                   ptr<   ptrv   ptr^   ptr>    .      .
+ .      v      v      v      v      .                   scr<   scrv   scr^   scr>    .      .
+                             v      v      v      v      v      v
 
 roller: roll = scroll up/down, press = right button
 joystick: move the pointer, press = left button
@@ -143,47 +146,44 @@ ptr = move the pointer, scr = scroll.
 
 Media (toggle with NAV + C)
 ---------------------------
- v      v     Bri-   Bri+    v                    v      v      v      v      v
- v     Mute   Vol-   Vol+    v                    v      v      v      v      v
-Stop   Play   Prev   Next    v                    v      v      v      v      v
-                      v      v      v      v      v      v
+ v      v      v     Bri-   Bri+    v                    v      v      v      v      v      v
+ v      v     Mute   Vol-   Vol+    v                    v      v      v      v      v      v
+ v     Stop   Play   Prev   Next    v                    v      v      v      v      v      v
+                             v      v      v      v      v      v
 
 Bri = screen brightness. Everything else is Base.
 
 
 Game (toggle with NAV + B)
 --------------------------
-Tab     Q      W      E      R                    v      v      v      v      v
-Shift   A      S      D      F                    v      v      v      v      v
-Ctrl    Z      X      C      V                    v      v      v      v      v
-                      v      v     GNUM    v      v      v
+Tab     v      v      v      v      v                    v      v      v      v      v      v
+Shift   v      v      v      v      v                    v      v      v      v      v      v
+Ctrl    v      v      v      v      v                    v      v      v      v      v      v
+                             v      v     GNUM    v      v      v
 
-For games played with the right hand on the mouse. The left hand's letters move
-one column outwards, so with the fingers on the usual home keys the pinky is on
-Shift and W A S D are under the ring, middle and index fingers. T, G and B are
-on GameNum. The right half is unchanged.
+For games played with the right hand on the mouse. Tab, Shift and Ctrl are on
+the outer column; everything else is Base.
 MODL is replaced by GNUM, so the left-hand modifier row is not available;
 Shift and Ctrl are ordinary keys instead.
 
 
 GameNum (hold GNUM while Game is on)
 ------------------------------------
-Esc     7      8      9      T                    v      v      v      v      v
- v      4      5      6      G                    v      v      v      v      v
- v      1      2      3      B                    v      v      v      v      v
-                      0      v     (held) Enter   v     Del
+Esc     v      7      8      9      v                    v      v      v      v      v      v
+ v      v      4      5      6      v                    v      v      v      v      v      v
+ v      v      1      2      3      v                    v      v      v      v      v      v
+                             0      v     (held) Enter   v     Del
 
-Digits as on Num, with 0 on the NAV key. T, G and B are on their usual keys.
-Esc replaces Tab; Shift and Ctrl stay. Enter and Del are on the right thumb
-keys, as they are under ModL.
+Digits as on Num, with 0 on the NAV key. Esc replaces Tab; Shift and Ctrl stay.
+Enter and Del are on the right thumb keys, as they are under ModL.
 
 
 Sys (toggle with NAV + X; tap X to leave)
 -----------------------------------------
-Boot    .     SysRq  Power   .                   BT1    BT2    BT3    BT4    BT5
-Off     .      .      .      .                    .      .      .      .     Boot
-Reset  SYS     .      .      .                   USB    BLE    Reset  BTclr  BTall
-                      .      .      .      .      .      .
+Boot    .      .     SysRq  Power   .                   BT1    BT2    BT3    BT4    BT5    Boot
+Off     .      .      .      .      .                    .      .      .      .      .      .
+Reset   .     SYS     .      .      .                   USB    BLE     .     BTclr  BTall  Reset
+                             .      .      .      .      .      .
 
 roller: roll = volume, press does nothing
 joystick: does nothing
