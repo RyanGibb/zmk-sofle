@@ -123,9 +123,9 @@ function keys.
 
 Fun (hold NUM, then hold M)
 ---------------------------
- .      .      F7     F8     F9    F13                   .      .      .      .      .      .
- .      .      F4     F5     F6    F11                   .     Shift  Ctrl   Alt    Super  RAlt
- .      .      F1     F2     F3    F12                   .     (held)  .      .      .      .
+ .      .      F7     F8     F9    F11                   .      .      .      .      .      .
+ .      .      F4     F5     F6    F12                   .     Shift  Ctrl   Alt    Super  RAlt
+ .      .      F1     F2     F3    F13                   .     (held)  .      .      .      .
                              -     F10     =      v      v     (held)
 
 F1-F9 sit where the matching digits are on Num, and F10 where 0 is, on Space. F13 is the Dictate key.
