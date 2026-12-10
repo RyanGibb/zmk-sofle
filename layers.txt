@@ -37,8 +37,9 @@ Modifiers
 Whenever a thumb layer is held, the home row under that same hand is the
 modifier row: RAlt Super Alt Ctrl Shift on ` A S D F for the left thumb
 (ModL, Nav), and Shift Ctrl Alt Super RAlt on J K L ; ' for the right thumb
-(ModR, Num). The other rows of that hand still type, so e.g. Ctrl+C is the left
-thumb on MODL, D and C.
+(ModR, Num). Take a modifier from the hand opposite the key: Ctrl+C is MODR, K
+and C. Same-hand combinations put two keys under one finger (MODL, D and C),
+and the left home row cannot take a modifier from the left hand at all.
 
 Enter, Del, Esc and Tab
 -----------------------
