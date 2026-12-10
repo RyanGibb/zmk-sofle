@@ -32,6 +32,11 @@ Getting to each layer
   GameNum hold GNUM (the MODL key) while Game is on
   Sys     hold NAV, tap X (tap X alone to leave)
 
+The held layers (ModL, ModR, Nav, Num, Fun) sit above the toggled ones (Game,
+Mouse, Media), so they work the same with a toggle on: e.g. Shift-click in
+Mouse is MODR, J and a click. Sys sits above everything, so while it is on the
+thumb keys do nothing.
+
 Modifiers
 ---------
 Whenever a thumb layer is held, the home row under that same hand is the
