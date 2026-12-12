@@ -188,22 +188,24 @@ Enter and Del are on the right thumb keys, as they are under ModL.
 
 Sys (toggle with NAV + Z; tap Z to leave)
 -----------------------------------------
-Boot    .      .     SysRq  Power   .                   BT1    BT2    BT3    BT4    BT5    Boot
-Off     .      .      .      .      .                    .      .      .      .      .      .
-Reset  SYS     .      .      .      .                   USB    BLE     .     BTclr  BTall  Reset
-                             .      .      .      .      .      .
+Boot    .     BT7    BT8    BT9    BTall                 .      .      .      .      .     Boot
+Off     .     BT4    BT5    BT6    BTclr                 .      .      .      .      .      .
+Reset  SYS    BT1    BT2    BT3    Power                 .      .      .      .      .     Reset
+                            USB    BT10   BLE     .      .      .
 
 roller: roll = volume, press does nothing
 joystick: does nothing
+
+BT1-BT10 sit where the digits are on Num (BT10 on Space, where 0 is), and USB
+and BLE where - and = are.
 
   Boot       put that half into bootloader mode for flashing (acts on the half pressed)
   Reset      restart that half (acts on the half pressed)
   Off        soft off, hold 2 seconds; turns off both halves.
              Wake each half by pressing its reset button once.
-  BT1-BT5    choose which of five paired devices to talk to
+  BT1-BT10   choose which of ten paired devices to talk to
   USB / BLE  send keystrokes over the cable or over Bluetooth
   BTclr      forget the pairing in the current slot
-  BTall      forget all five pairings
-  SysRq      Linux magic SysRq key
+  BTall      forget all ten pairings
   Power      system power key
   SYS        leave the Sys layer
