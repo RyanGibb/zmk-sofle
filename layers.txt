@@ -141,13 +141,15 @@ Mouse (toggle with NAV + V)
 ---------------------------
  .      .      .      .      .      .                    .      .      .      .      .      .
  .      .     LftBt  MidBt  RgtBt   .                   ptr<   ptrv   ptr^   ptr>    .      .
- .      v      v      v      v      .                   scr<   scrv   scr^   scr>    .      .
+ .     Undo   Cut    Copy   Paste   .                   scr<   scrv   scr^   scr>    .      .
                              v      v      v      v      v      v
 
 roller: roll = scroll up/down, press = right button
-joystick: move the pointer, press = left button
+joystick: up/down = move the pointer, left/right = back/forward (Alt+Left and
+Alt+Right), press = left button
 
-ptr = move the pointer, scr = scroll.
+ptr = move the pointer, scr = scroll. Undo, Cut, Copy and Paste are Ctrl+Z, X, C
+and V.
 
 
 Media (toggle with NAV + C)
