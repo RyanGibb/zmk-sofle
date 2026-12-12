@@ -100,44 +100,60 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
     rotate_canvas(canvas, cbuf);
 }
 
-// The active Bluetooth profile's number, and under it a dot for each profile
-// (1-5 on the first row, 6-10 on the second): filled when that profile is
-// connected, a ring when it is paired but not connected, and a speck when
-// nothing is paired to it.
+// A numbered circle for each Bluetooth profile, laid out like the digits on the
+// Num layer (and the BT keys on Sys), with the tenth profile as 0:
+//
+//   7 8 9
+//   4 5 6
+//   1 2 3
+//       0
+//
+// The ring is solid when that profile is connected and dashed when it is paired
+// but not connected; the active profile's number is shown in a filled disc.
 static void draw_middle(lv_obj_t *widget, lv_color_t cbuf[], const struct status_state *state) {
     lv_obj_t *canvas = lv_obj_get_child(widget, 1);
 
     lv_draw_rect_dsc_t rect_black_dsc;
     init_rect_dsc(&rect_black_dsc, LVGL_BACKGROUND);
-    lv_draw_rect_dsc_t rect_white_dsc;
-    init_rect_dsc(&rect_white_dsc, LVGL_FOREGROUND);
-    lv_draw_arc_dsc_t ring_dsc;
-    init_arc_dsc(&ring_dsc, LVGL_FOREGROUND, 2);
-    lv_draw_arc_dsc_t dot_dsc;
-    init_arc_dsc(&dot_dsc, LVGL_FOREGROUND, 5);
+    lv_draw_arc_dsc_t arc_dsc;
+    init_arc_dsc(&arc_dsc, LVGL_FOREGROUND, 2);
+    lv_draw_arc_dsc_t arc_dsc_filled;
+    init_arc_dsc(&arc_dsc_filled, LVGL_FOREGROUND, 6);
     lv_draw_label_dsc_t label_dsc;
-    init_label_dsc(&label_dsc, LVGL_FOREGROUND, &lv_font_montserrat_28, LV_TEXT_ALIGN_CENTER);
+    init_label_dsc(&label_dsc, LVGL_FOREGROUND, &lv_font_montserrat_14, LV_TEXT_ALIGN_CENTER);
+    lv_draw_label_dsc_t label_dsc_black;
+    init_label_dsc(&label_dsc_black, LVGL_BACKGROUND, &lv_font_montserrat_14, LV_TEXT_ALIGN_CENTER);
 
     // Fill background
     lv_canvas_draw_rect(canvas, 0, 0, CANVAS_SIZE, CANVAS_SIZE, &rect_black_dsc);
 
-    // Draw the active profile's number
-    char label[12];
-    snprintf(label, sizeof(label), "%d", state->active_profile_index + 1);
-    lv_canvas_draw_text(canvas, 0, 2, CANVAS_SIZE, &label_dsc, label);
-
-    // Draw a dot for each profile
+    // Draw circles
     for (int i = 0; i < STATUS_PROFILE_COUNT; i++) {
-        const int x = 8 + (i % 5) * 13;
-        const int y = 46 + (i / 5) * 14;
+        const int digit = (i + 1) % 10;
+        const int row = digit == 0 ? 3 : 2 - (digit - 1) / 3;
+        const int col = digit == 0 ? 2 : (digit - 1) % 3;
+        const int x = 13 + col * 21;
+        const int y = 9 + row * 17;
+        const bool selected = i == state->active_profile_index;
 
         if (state->profiles_connected[i]) {
-            lv_canvas_draw_arc(canvas, x, y, 5, 0, 360, &dot_dsc);
+            lv_canvas_draw_arc(canvas, x, y, 7, 0, 360, &arc_dsc);
         } else if (state->profiles_bonded[i]) {
-            lv_canvas_draw_arc(canvas, x, y, 5, 0, 360, &ring_dsc);
-        } else {
-            lv_canvas_draw_rect(canvas, x - 1, y - 1, 2, 2, &rect_white_dsc);
+            const int segments = 8;
+            const int gap = 20;
+            for (int j = 0; j < segments; ++j)
+                lv_canvas_draw_arc(canvas, x, y, 7, 360. / segments * j + gap / 2.0,
+                                   360. / segments * (j + 1) - gap / 2.0, &arc_dsc);
         }
+
+        if (selected) {
+            lv_canvas_draw_arc(canvas, x, y, 6, 0, 359, &arc_dsc_filled);
+        }
+
+        char label[12];
+        snprintf(label, sizeof(label), "%d", digit);
+        lv_canvas_draw_text(canvas, x - 7, y - 8, 14,
+                            (selected ? &label_dsc_black : &label_dsc), label);
     }
 
     // Rotate canvas
