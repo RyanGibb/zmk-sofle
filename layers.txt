@@ -33,9 +33,9 @@ Getting to each layer
   Sys     hold NAV, tap Z (tap Z alone to leave)
 
 The held layers (ModL, ModR, Nav, Num, Fun) sit above the toggled ones (Game,
-Mouse, Media), so they work the same with a toggle on: e.g. Shift-click in
-Mouse is MODR, J and a click. Sys sits above everything, so while it is on the
-thumb keys do nothing.
+Mouse, Media), so they work the same with a toggle on. The exception is Mouse,
+where the MODR and NUM keys are mouse buttons, so ModR and Num cannot be held.
+Sys sits above everything, so while it is on the thumb keys do nothing.
 
 Modifiers
 ---------
@@ -140,16 +140,18 @@ F1-F9 sit where the matching digits are on Num, and F10 where 0 is, on Space. F1
 Mouse (toggle with NAV + V)
 ---------------------------
  .      .      .      .      .      .                    .      .      .      .      .      .
- .      .     LftBt  MidBt  RgtBt   .                   ptr<   ptrv   ptr^   ptr>    .      .
+RAlt   Super  Alt    Ctrl   Shift   .                   ptr<   ptrv   ptr^   ptr>    .      .
  .     Undo   Cut    Copy   Paste   .                   scr<   scrv   scr^   scr>    .      .
-                             v      v      v      v      v      v
+                             v      v      v     MidBt  LftBt  RgtBt
 
 roller: roll = scroll up/down, press = right button
 joystick: up/down = move the pointer, left/right = back/forward (Alt+Left and
 Alt+Right), press = left button
 
 ptr = move the pointer, scr = scroll. Undo, Cut, Copy and Paste are Ctrl+Z, X, C
-and V.
+and V. The left home row holds the modifiers, as under ModL, and the buttons
+are on the right thumb keys: middle on MODR, left on Backspace and right on NUM.
+E.g. Shift-click is F and Backspace.
 
 
 Media (toggle with NAV + C)
