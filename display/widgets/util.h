@@ -8,9 +8,15 @@
 #include <lvgl.h>
 #include <zmk/endpoints.h>
 
-#define NICEVIEW_PROFILE_COUNT 5
-
 #define CANVAS_SIZE 68
+
+#if !IS_ENABLED(CONFIG_ZMK_SPLIT) || IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+#include <zephyr/sys/util.h>
+#include <zmk/ble.h>
+
+// Profiles shown as dots on the status screen, in two rows of five.
+#define STATUS_PROFILE_COUNT MIN(ZMK_BLE_PROFILE_COUNT, 10)
+#endif
 
 #define LVGL_BACKGROUND                                                                            \
     IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_INVERTED) ? lv_color_black() : lv_color_white()
@@ -25,8 +31,8 @@ struct status_state {
     int active_profile_index;
     bool active_profile_connected;
     bool active_profile_bonded;
-    bool profiles_connected[NICEVIEW_PROFILE_COUNT];
-    bool profiles_bonded[NICEVIEW_PROFILE_COUNT];
+    bool profiles_connected[STATUS_PROFILE_COUNT];
+    bool profiles_bonded[STATUS_PROFILE_COUNT];
     uint8_t layer_index;
     const char *layer_label;
     bool caps_lock;
