@@ -29,14 +29,12 @@ config EYELASH_STATUS_SCREEN
     select LV_FONT_UNSCII_8
     select LV_USE_IMG
     select LV_USE_CANVAS
-    select LV_FONT_MONTSERRAT_28 if !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
     select LV_FONT_MONTSERRAT_18 if !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
     select LV_FONT_MONTSERRAT_14 if !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
     select ZMK_HID_INDICATORS if !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
     help
       The status screen from ZMK's nice_view shield with the battery
       percentage added. On the central half, a Caps Lock marker takes the
-      place of the WPM graph, and the active Bluetooth profile's number, with
-      a dot for each of ten profiles, takes the place of the five profile
-      circles. It replaces the stock screen, so NICE_VIEW_WIDGET_STATUS has
-      to be off.
+      place of the WPM graph, and the five profile circles become ten, laid
+      out like the digits on the Num layer. It replaces the stock screen, so
+      NICE_VIEW_WIDGET_STATUS has to be off.
