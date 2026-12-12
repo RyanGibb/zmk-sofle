@@ -28,9 +28,9 @@ Getting to each layer
   Fun     hold NUM, then hold M
   Mouse   hold NAV, tap V (same again to leave)
   Media   hold NAV, tap C (same again to leave)
-  Game    hold NAV, tap B (same again to leave)
+  Game    hold NAV, tap X (same again to leave)
   GameNum hold GNUM (the MODL key) while Game is on
-  Sys     hold NAV, tap X (tap X alone to leave)
+  Sys     hold NAV, tap Z (tap Z alone to leave)
 
 The held layers (ModL, ModR, Nav, Num, Fun) sit above the toggled ones (Game,
 Mouse, Media), so they work the same with a toggle on: e.g. Shift-click in
@@ -103,7 +103,7 @@ Nav (hold NAV)
 --------------
  .      .      .      .      .      .                    .     PgDn   PgUp   Ins    PrtSc   .
 RAlt   Super  Alt    Ctrl   Shift   .                    <-    down    up     ->    ScrLk   .
- .      .     SYS    MEDIA  MOUSE  GAME                  .     Home   End    Menu   Pause   .
+ .     SYS    GAME   MEDIA  MOUSE   .                    .     Home   End    Menu   Pause   .
                             (held)  v      v     Comp   CapsWd Caps
 
 roller: roll = screen brightness, press = display toggle key
@@ -162,7 +162,7 @@ Media (toggle with NAV + C)
 Bri = screen brightness. Everything else is Base.
 
 
-Game (toggle with NAV + B)
+Game (toggle with NAV + X)
 --------------------------
 Tab     v      v      v      v      v                    v      v      v      v      v      v
 Shift   v      v      v      v      v                    v      v      v      v      v      v
@@ -186,11 +186,11 @@ Digits as on Num, with 0 on the NAV key. Esc replaces Tab; Shift and Ctrl stay.
 Enter and Del are on the right thumb keys, as they are under ModL.
 
 
-Sys (toggle with NAV + X; tap X to leave)
+Sys (toggle with NAV + Z; tap Z to leave)
 -----------------------------------------
 Boot    .      .     SysRq  Power   .                   BT1    BT2    BT3    BT4    BT5    Boot
 Off     .      .      .      .      .                    .      .      .      .      .      .
-Reset   .     SYS     .      .      .                   USB    BLE     .     BTclr  BTall  Reset
+Reset  SYS     .      .      .      .                   USB    BLE     .     BTclr  BTall  Reset
                              .      .      .      .      .      .
 
 roller: roll = volume, press does nothing

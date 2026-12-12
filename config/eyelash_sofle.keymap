@@ -184,11 +184,11 @@
         nav_layer {
             display-name = "Nav";
             bindings = <
-&none           &none     &none     &none       &none       &none        &kp LC(PLUS)       &none     &none       &none      &none      &none            &none
-&none           &none     &none     &none       &none       &none        &kp LC(MINUS)      &none     &kp PG_DN   &kp PG_UP  &kp INS    &kp PSCRN        &none
-&kp RALT        &kp LGUI  &kp LALT  &kp LCTRL   &kp LSHFT   &none        &kp C_AC_BACK      &kp LEFT  &kp DOWN    &kp UP     &kp RIGHT  &kp SLCK         &none
-&none           &none     &tog SYS  &tog MEDIA  &tog MOUSE  &tog GAME    &kp C_AC_FORWARD   &none     &kp HOME    &kp END    &kp K_APP  &kp PAUSE_BREAK  &none
-&kp C_BKLT_TOG  &trans    &trans    &trans      &trans      &trans       &kp LC(N0)         &kp F14   &caps_word  &kp CAPS   &trans     &trans
+&none           &none     &none      &none       &none       &none   &kp LC(PLUS)      &none     &none       &none      &none      &none            &none
+&none           &none     &none      &none       &none       &none   &kp LC(MINUS)     &none     &kp PG_DN   &kp PG_UP  &kp INS    &kp PSCRN        &none
+&kp RALT        &kp LGUI  &kp LALT   &kp LCTRL   &kp LSHFT   &none   &kp C_AC_BACK     &kp LEFT  &kp DOWN    &kp UP     &kp RIGHT  &kp SLCK         &none
+&none           &tog SYS  &tog GAME  &tog MEDIA  &tog MOUSE  &none   &kp C_AC_FORWARD  &none     &kp HOME    &kp END    &kp K_APP  &kp PAUSE_BREAK  &none
+&kp C_BKLT_TOG  &trans    &trans     &trans      &trans      &trans  &kp LC(N0)        &kp F14   &caps_word  &kp CAPS   &trans     &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_BRI_UP C_BRI_DN>;
@@ -222,11 +222,11 @@
         sys_layer {
             display-name = "Sys";
             bindings = <
-&none        &none   &none     &none       &none        &none     &none    &none         &none         &none         &none         &none           &none
-&bootloader  &none   &none     &kp SYSREQ  &kp K_POWER  &none     &none    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &bootloader
-&soft_off    &none   &none     &none       &none        &none     &none    &none         &none         &none         &none         &none           &none
-&sys_reset   &none   &tog SYS  &none       &none        &none     &none    &out OUT_USB  &out OUT_BLE  &none         &bt BT_CLR    &bt BT_CLR_ALL  &sys_reset
-&none        &none   &none     &none       &none        &none     &none    &none         &none         &none         &none         &none
+&none        &none     &none  &none       &none        &none  &none  &none         &none         &none         &none         &none           &none
+&bootloader  &none     &none  &kp SYSREQ  &kp K_POWER  &none  &none  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &bootloader
+&soft_off    &none     &none  &none       &none        &none  &none  &none         &none         &none         &none         &none           &none
+&sys_reset   &tog SYS  &none  &none       &none        &none  &none  &out OUT_USB  &out OUT_BLE  &none         &bt BT_CLR    &bt BT_CLR_ALL  &sys_reset
+&none        &none     &none  &none       &none        &none  &none  &none         &none         &none         &none         &none
             >;
         };
     };
