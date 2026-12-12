@@ -14,7 +14,7 @@
 #include <zephyr/sys/util.h>
 #include <zmk/ble.h>
 
-// Profiles shown as dots on the status screen, in two rows of five.
+// Bluetooth profiles shown on the status screen, at most one per digit 0-9.
 #define STATUS_PROFILE_COUNT MIN(ZMK_BLE_PROFILE_COUNT, 10)
 #endif
 
