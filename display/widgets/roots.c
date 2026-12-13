@@ -110,6 +110,11 @@ static uint32_t next(struct roots *r) {
     return r->rng;
 }
 
+// C leaves the order in which a call's arguments are worked out to the
+// compiler, so no call here takes two rolls among its arguments: the same seed
+// would grow different plants with different compilers. Where a call needs
+// several, they are rolled beforehand, one by one, the last argument first.
+
 // A number from lo to hi. Rounding can make it hi itself, though rarely.
 static float uniform(struct roots *r, float lo, float hi) {
     return lo + (hi - lo) * (float)(next(r) >> 8) / 16777216.0f;
@@ -557,8 +562,9 @@ static void grow_root(struct roots *r, float x, float y, float ang, float length
                 line(r, t, t + length, px, py + 1, px, py + length, 1);
             }
         } else {
-            grow_root(r, x, y, 0.4f * ang + side * uniform(r, 0.2f, 0.7f), uniform(r, 3, 9), 1,
-                      level + 1, t);
+            const float span = uniform(r, 3, 9);
+            const float turn = 0.4f * ang + side * uniform(r, 0.2f, 0.7f);
+            grow_root(r, x, y, turn, span, 1, level + 1, t);
         }
     }
 }
@@ -668,8 +674,8 @@ static void tuft(struct roots *r, float x, float y, int count, float across, flo
                  float t0) {
     for (int i = 0; i < count; i++) {
         const float f = i / (float)(count - 1) * 2 - 1;
-        root(r, x + f * across, y, f * fan + uniform(r, -0.08f, 0.08f),
-             depth * uniform(r, 0.6f, 1) * (1 - 0.3f * fabsf(f)), 1, 0, t0 + i * 3);
+        const float reach = depth * uniform(r, 0.6f, 1) * (1 - 0.3f * fabsf(f));
+        root(r, x + f * across, y, f * fan + uniform(r, -0.08f, 0.08f), reach, 1, 0, t0 + i * 3);
     }
 }
 
@@ -800,8 +806,9 @@ static void bean(struct roots *r) {
 
     float x = between(r, 28, 40), y = r->soil + 1, ang = 0;
     sow(r, x);
-    root(r, x, SEED_Y(r) + 1, uniform(r, -0.15f, 0.15f), uniform(r, 0.57f, 0.96f) * room(r),
-         between(r, 2, 3), 0, 1);
+    const int thick = between(r, 2, 3);
+    const float taproot = uniform(r, 0.57f, 0.96f) * room(r);
+    root(r, x, SEED_Y(r) + 1, uniform(r, -0.15f, 0.15f), taproot, thick, 0, 1);
 
     // The first of the stem: as it is now, hooked over at its tip until it
     // straightens, and as it will be, which is where the rest grows from.
@@ -834,7 +841,8 @@ static void bean(struct roots *r) {
 
     // The first true leaves, a pair, on the next of the stem. They wither
     // once the leaves above them are out.
-    float t = stalk(r, &x, &y, &ang, uniform(r, -0.02f, 0.02f), between(r, 7, 8), 1, 1, 36);
+    const int rise = between(r, 7, 8);
+    float t = stalk(r, &x, &y, &ang, uniform(r, -0.02f, 0.02f), rise, 1, 1, 36);
     const int length = between(r, 10, 13);
     const float width = uniform(r, 3.2f, 4), spread = uniform(r, 0.9f, 1.2f);
     const float left = 1 - grown(r, t + 64, 24);
@@ -852,10 +860,14 @@ static void bean(struct roots *r) {
         t = stalk(r, &x, &y, &ang, side * 0.02f, joint, 1, 1, t + 8);
         trifoliate(r, x, y, i == 2 ? ang : ang + side * uniform(r, 0.7f, 0.9f), t);
         if (i == 0) {
-            pod(r, x, y, side, between(r, 4, 5), between(r, 15, 19), t + 40);
-            pod(r, x, y, -side, between(r, 3, 4), between(r, 13, 17), t + 50);
+            int span = between(r, 15, 19), reach = between(r, 4, 5);
+            pod(r, x, y, side, reach, span, t + 40);
+            span = between(r, 13, 17);
+            reach = between(r, 3, 4);
+            pod(r, x, y, -side, reach, span, t + 50);
         } else if (i == 1 && chance(r, 0.6f)) {
-            pod(r, x, y, side, between(r, 9, 10), between(r, 15, 18), t + 50);
+            const int span = between(r, 15, 18), reach = between(r, 9, 10);
+            pod(r, x, y, side, reach, span, t + 50);
         }
     }
 }
@@ -872,11 +884,12 @@ static void oak(struct roots *r) {
     line(r, 0, 0, nut - side * 4, deep, nut - side, deep, 1);
     line(r, 0, 0, nut - side, deep - 1, nut - side, deep + 1, 1);
     line(r, 0, 0, nut + side, deep, nut + side * 3, deep, 1);
-    root(r, nut + side * 3, deep + 1, uniform(r, -0.08f, 0.08f), uniform(r, 0.7f, 0.97f) * room(r),
-         3, 0, 1);
+    const float reach = uniform(r, 0.7f, 0.97f) * room(r);
+    root(r, nut + side * 3, deep + 1, uniform(r, -0.08f, 0.08f), reach, 3, 0, 1);
 
     float x = nut + side * 3, y = deep - 1, ang = 0;
-    float t = stalk(r, &x, &y, &ang, uniform(r, -0.02f, 0.02f), between(r, 12, 16), 2, 1, 6);
+    const int rise = between(r, 12, 16);
+    float t = stalk(r, &x, &y, &ang, uniform(r, -0.02f, 0.02f), rise, 2, 1, 6);
     r->teeth = 4;
     r->notch = 0.6f;
     const int length = between(r, 16, 20);
@@ -906,7 +919,8 @@ static void sunflower(struct roots *r) {
 
     float x = between(r, 28, 40), y = r->soil + 1, ang = uniform(r, -0.04f, 0.04f);
     sow(r, x);
-    root(r, x, SEED_Y(r) + 1, uniform(r, -0.1f, 0.1f), uniform(r, 0.6f, 0.95f) * room(r), 3, 0, 1);
+    const float reach = uniform(r, 0.6f, 0.95f) * room(r);
+    root(r, x, SEED_Y(r) + 1, uniform(r, -0.1f, 0.1f), reach, 3, 0, 1);
 
     const int joints = between(r, 4, 5);
     const int length = between(r, 11, 15);
@@ -966,8 +980,8 @@ static void dandelion(struct roots *r) {
 
     float x = between(r, 28, 40), y = r->soil + 1, ang = 0;
     sow(r, x);
-    root(r, x, SEED_Y(r) + 1, uniform(r, -0.08f, 0.08f), uniform(r, 0.6f, 0.95f) * room(r), 3, 0,
-         1);
+    const float reach = uniform(r, 0.6f, 0.95f) * room(r);
+    root(r, x, SEED_Y(r) + 1, uniform(r, -0.08f, 0.08f), reach, 3, 0, 1);
 
     float t = stalk(r, &x, &y, &ang, 0, 4, 2, 1, 6);
     r->teeth = 4;
@@ -1032,7 +1046,8 @@ static void carrot(struct roots *r) {
         float fx = x, fy = r->soil + 1;
         float ang = (i / (float)(fronds - 1) * 2 - 1) * fan + uniform(r, -0.1f, 0.1f);
         const float bend = copysignf(uniform(r, 0.005f, 0.03f), ang);
-        stalk(r, &fx, &fy, &ang, bend, between(r, 18, 29), 1, uniform(r, 0.3f, 0.5f), 6 + i * 9);
+        const float bare = uniform(r, 0.3f, 0.5f);
+        stalk(r, &fx, &fy, &ang, bend, between(r, 18, 29), 1, bare, 6 + i * 9);
     }
 }
 
@@ -1086,15 +1101,17 @@ static void potato(struct roots *r) {
             }
         }
     }
-    tuft(r, x, y + 7, between(r, 4, 7), 2, uniform(r, 0.6f, 1.1f),
-         uniform(r, 0.35f, 0.8f) * room(r), 1);
+    const float depth = uniform(r, 0.35f, 0.8f) * room(r);
+    const float fan = uniform(r, 0.6f, 1.1f);
+    tuft(r, x, y + 7, between(r, 4, 7), 2, fan, depth, 1);
 
-    float t = stalk(r, &x, &y, &ang, uniform(r, -0.01f, 0.01f), 8 + between(r, 4, 6), 2, 1, 4);
+    const int rise = 8 + between(r, 4, 6);
+    float t = stalk(r, &x, &y, &ang, uniform(r, -0.01f, 0.01f), rise, 2, 1, 4);
     const float width = uniform(r, 2, 2.6f);
     for (int i = between(r, 3, 5); i > 0; i--) {
         const float side = i % 2 ? -1 : 1;
-        leaf(r, x, y, ang + side * uniform(r, 0.9f, 1.3f), side * 0.02f, between(r, 6, 9), width,
-             0.3f, t);
+        const int size = between(r, 6, 9);
+        leaf(r, x, y, ang + side * uniform(r, 0.9f, 1.3f), side * 0.02f, size, width, 0.3f, t);
         t = stalk(r, &x, &y, &ang, 0, between(r, 3, 4), 1, 1, t + 4);
     }
     leaf(r, x, y, ang, 0, between(r, 6, 8), width, 0.3f, t);
@@ -1129,16 +1146,18 @@ static void bulb(struct roots *r) {
 
     // The roots leave the middle of the plate, which is there however small
     // the bulb still is.
-    tuft(r, x, y + 1, between(r, 7, 11), 1.5f, uniform(r, 0.3f, 0.6f),
-         uniform(r, 0.35f, 0.7f) * (BOTTOM - y), 1);
+    const float depth = uniform(r, 0.35f, 0.7f) * (BOTTOM - y);
+    const float fan = uniform(r, 0.3f, 0.6f);
+    tuft(r, x, y + 1, between(r, 7, 11), 1.5f, fan, depth, 1);
 
     const int leaves = between(r, 2, 3);
     const int length = between(r, 24, 31);
     const float width = uniform(r, 1.6f, 2.3f);
     for (int i = 0; i < leaves; i++) {
         const float out = (i - (leaves - 1) * 0.5f) * uniform(r, 0.35f, 0.55f);
-        leaf(r, x, r->soil + 1, out, copysignf(uniform(r, 0.005f, 0.02f), out),
-             length - between(r, 0, 5), width, 0.2f, 6 + i * 8);
+        const int size = length - between(r, 0, 5);
+        leaf(r, x, r->soil + 1, out, copysignf(uniform(r, 0.005f, 0.02f), out), size, width, 0.2f,
+             6 + i * 8);
     }
     if (chance(r, 0.4f)) {
         float bx = x, by = r->soil + 1, up = uniform(r, -0.05f, 0.05f);
@@ -1157,8 +1176,9 @@ static void grass(struct roots *r) {
 
     const int x = between(r, 28, 44);
     sow(r, x);
-    tuft(r, x, SEED_Y(r) + 1, between(r, 5, 9), 1.5f, uniform(r, 0.45f, 0.95f),
-         uniform(r, 0.47f, 1) * room(r), 1);
+    const float depth = uniform(r, 0.47f, 1) * room(r);
+    const float fan = uniform(r, 0.45f, 0.95f);
+    tuft(r, x, SEED_Y(r) + 1, between(r, 5, 9), 1.5f, fan, depth, 1);
 
     const int blades = between(r, 4, 8);
     const float open = uniform(r, 0.3f, 0.8f);
@@ -1171,7 +1191,8 @@ static void grass(struct roots *r) {
     }
     if (chance(r, 0.5f)) {
         float bx = x, by = r->soil + 1, ang = uniform(r, -0.1f, 0.1f);
-        stalk(r, &bx, &by, &ang, uniform(r, -0.01f, 0.01f), between(r, 28, 33), 1, 0.7f, 40);
+        const int rise = between(r, 28, 33);
+        stalk(r, &bx, &by, &ang, uniform(r, -0.01f, 0.01f), rise, 1, 0.7f, 40);
     }
 }
 
@@ -1213,8 +1234,9 @@ static void creeper(struct roots *r) {
                 float bx = tx, by = ty;
                 float out =
                     up + (j / (float)(blades - 1) - 0.5f) * 0.8f + uniform(r, -0.15f, 0.15f);
-                stalk(r, &bx, &by, &out, copysignf(uniform(r, 0.005f, 0.03f), out),
-                      (int)(tall * age) + between(r, -1, 2), 1, 1, parts);
+                const int rise = (int)(tall * age) + between(r, -1, 2);
+                stalk(r, &bx, &by, &out, copysignf(uniform(r, 0.005f, 0.03f), out), rise, 1, 1,
+                      parts);
             }
         }
         if (i == steps) {
@@ -1243,8 +1265,9 @@ static void maize(struct roots *r) {
 
     float x = between(r, 30, 38), y = r->soil + 1, ang = uniform(r, -0.03f, 0.03f);
     sow(r, x);
-    tuft(r, x, SEED_Y(r) + 1, between(r, 5, 8), 1.5f, uniform(r, 0.4f, 0.8f),
-         uniform(r, 0.55f, 0.95f) * room(r), 1);
+    const float depth = uniform(r, 0.55f, 0.95f) * room(r);
+    const float fan = uniform(r, 0.4f, 0.8f);
+    tuft(r, x, SEED_Y(r) + 1, between(r, 5, 8), 1.5f, fan, depth, 1);
 
     const int joints = between(r, 6, 7);
     float t = 6;
@@ -1254,12 +1277,13 @@ static void maize(struct roots *r) {
         const float side = i % 2 ? -1 : 1;
         if (i < 2) {
             for (int both = -1; both <= 1; both += 2) {
-                root(r, x + both, y, both * uniform(r, 0.9f, 1.2f), uniform(r, 18, 28) + 6 * i, 2,
-                     0, t);
+                const float reach = uniform(r, 18, 28) + 6 * i;
+                root(r, x + both, y, both * uniform(r, 0.9f, 1.2f), reach, 2, 0, t);
             }
         } else {
             float lx = x, ly = y, out = ang + side * uniform(r, 0.4f, 0.7f);
-            stalk(r, &lx, &ly, &out, side * uniform(r, 0.05f, 0.08f), between(r, 14, 22), 1, 1, t);
+            const int reach = between(r, 14, 22);
+            stalk(r, &lx, &ly, &out, side * uniform(r, 0.05f, 0.08f), reach, 1, 1, t);
         }
     }
     stalk(r, &x, &y, &ang, 0, 6, 1, 0.1f, t);
@@ -1368,20 +1392,24 @@ static void fern(struct roots *r) {
     for (int knob = 2; knob < length && thick == 3; knob += 3) {
         dot(r, 1 + knob * 0.5f, x + dir * knob, y + (knob % 2 ? 2 : -2));
     }
-    tuft(r, x + dir * length / 2, y, between(r, 4, 7), length / 2, uniform(r, 0.3f, 0.7f),
-         uniform(r, 0.3f, 0.7f) * room(r), 2 + length * 0.5f);
+    const float depth = uniform(r, 0.3f, 0.7f) * room(r);
+    const float fan = uniform(r, 0.3f, 0.7f);
+    tuft(r, x + dir * length / 2, y, between(r, 4, 7), length / 2, fan, depth, 2 + length * 0.5f);
 
     const int fronds = between(r, 3, 5);
     for (int i = 0; i < fronds - 1; i++) {
         // The open fronds lean back from the way the rhizome grows, the
         // older ones further.
         const float out = (i * 0.8f / (fronds - 2) - 0.7f) * dir + uniform(r, -0.1f, 0.1f);
+        const int size = between(r, 24, 34);
         frond(r, x + dir * length * (i + 0.5f) / fronds, y - 1, out,
-              copysignf(uniform(r, 0.01f, 0.025f), out), between(r, 24, 34), 1, 10 + i * 14);
+              copysignf(uniform(r, 0.01f, 0.025f), out), size, 1, 10 + i * 14);
     }
     // The youngest, at the growing end, is still a fiddlehead.
-    frond(r, x + dir * (length - 1), y - 1, dir * uniform(r, 0.5f, 0.8f), dir * 0.01f,
-          between(r, 26, 34), uniform(r, 0.3f, 0.45f), 10 + fronds * 14);
+    const float most = uniform(r, 0.3f, 0.45f);
+    const int size = between(r, 26, 34);
+    frond(r, x + dir * (length - 1), y - 1, dir * uniform(r, 0.5f, 0.8f), dir * 0.01f, size, most,
+          10 + fronds * 14);
 }
 
 // A cactus: above ground, a fat column in outline with a domed top, ribs and
@@ -1406,11 +1434,13 @@ static void cactus(struct roots *r) {
     const float full_girth = uniform(r, 5, 9);
     const int foot = full_girth < 7 ? 3 : 4, deep = r->soil + 5;
     sow(r, x);
-    root(r, x, deep, uniform(r, -0.1f, 0.1f), uniform(r, 10, 22), 2, 0, 6);
+    const float anchor = uniform(r, 10, 22);
+    root(r, x, deep, uniform(r, -0.1f, 0.1f), anchor, 2, 0, 6);
     for (int i = between(r, 2, 4); i > 0; i--) {
         const float side = i % 2 ? -1 : 1;
-        root(r, x + side * foot, r->soil + 1 + i, side * uniform(r, 1.25f, 1.4f),
-             uniform(r, 22, 34), 1, 1, 6 + i * 5);
+        const float reach = uniform(r, 22, 34);
+        root(r, x + side * foot, r->soil + 1 + i, side * uniform(r, 1.25f, 1.4f), reach, 1, 1,
+             6 + i * 5);
     }
 
     const int full_rows = (int)uniform(r, 14, 31 - 1.8f * full_girth);
@@ -1474,8 +1504,9 @@ static void water_lily(struct roots *r) {
     sow(r, x);
     line(r, 1, 1 + length * 0.5f, x, y, x + dir * length, y,
          1 + (int)(2 * grown(r, 1, THICKEN) + 0.5f));
-    tuft(r, x + dir * length / 2, y, between(r, 6, 9), length / 2, uniform(r, 0.2f, 0.5f),
-         uniform(r, 0.35f, 0.8f) * room(r), 2 + length * 0.5f);
+    const float depth = uniform(r, 0.35f, 0.8f) * room(r);
+    const float fan = uniform(r, 0.2f, 0.5f);
+    tuft(r, x + dir * length / 2, y, between(r, 6, 9), length / 2, fan, depth, 2 + length * 0.5f);
 
     const int stalks = between(r, 2, 4);
     const int first = between(r, 11, 14), apart = between(r, 13, 15);
@@ -1527,7 +1558,8 @@ static void mangrove(struct roots *r) {
     water(r, deep);
     float x = between(r, 28, 40), y = r->soil + 1, ang = 0;
     sow(r, x);
-    root(r, x, SEED_Y(r) + 1, uniform(r, -0.1f, 0.1f), uniform(r, 0.3f, 0.6f) * room(r), 2, 0, 1);
+    const float taproot = uniform(r, 0.3f, 0.6f) * room(r);
+    root(r, x, SEED_Y(r) + 1, uniform(r, -0.1f, 0.1f), taproot, 2, 0, 1);
     float t = stalk(r, &x, &y, &ang, 0, deep + between(r, 3, 6), 1, 1, 4);
 
     const float lean = uniform(r, -0.1f, 0.1f);
@@ -1535,18 +1567,19 @@ static void mangrove(struct roots *r) {
         // On alternate sides, in pairs each 3 pixels higher up the trunk and
         // leaving it at a wider angle, so that they do not cross.
         const float side = i % 2 ? -1 : 1, up = 3 * (i / 2);
+        const float reach = (r->soil - y + up) * 1.3f + uniform(r, 8, 25);
         root(r, x + up * sine(lean), y - up * cosine(lean),
-             side * (0.75f + 0.07f * up + uniform(r, -0.08f, 0.08f)),
-             (r->soil - y + up) * 1.3f + uniform(r, 8, 25), 2, 0, t + 4 + i * 6);
+             side * (0.75f + 0.07f * up + uniform(r, -0.08f, 0.08f)), reach, 2, 0, t + 4 + i * 6);
     }
     t = joint(r, &x, &y, lean, between(r, 9, 11), 3, t);
-    t = joint(r, &x, &y, lean + uniform(r, -0.1f, 0.1f), between(r, 3, 6), 3, t);
+    const int top = between(r, 3, 6);
+    t = joint(r, &x, &y, lean + uniform(r, -0.1f, 0.1f), top, 3, t);
     for (int twig = -1; twig <= 1; twig++) {
         float tx = x, ty = y, out = ang + twig * uniform(r, 0.6f, 0.9f);
         const float tip = stalk(r, &tx, &ty, &out, 0, between(r, 4, 6), 1, 1, t);
         for (int side = -1; side <= 1; side += 2) {
-            leaf(r, tx, ty, out + side * uniform(r, 0.4f, 0.8f), 0, between(r, 6, 8), 2.2f, 0.2f,
-                 tip);
+            const int size = between(r, 6, 8);
+            leaf(r, tx, ty, out + side * uniform(r, 0.4f, 0.8f), 0, size, 2.2f, 0.2f, tip);
         }
     }
 }
@@ -1659,7 +1692,8 @@ static void mushroom(struct roots *r) {
         float x = at[m], y = r->soil;
         const float t = 30 + abs(at[m] - at[0]) + m * 8;
         const int rx = between(r, 4, 7), ry = between(r, 3, 5);
-        joint(r, &x, &y, uniform(r, -0.12f, 0.12f), between(r, 5, 12), 2, t);
+        const int stem = between(r, 5, 12);
+        joint(r, &x, &y, uniform(r, -0.12f, 0.12f), stem, 2, t);
         const float swell = grown(r, t, 50);
         if (swell > 0) {
             cap(r, nearest(r->tip_x), nearest(r->tip_y), 1 + (int)((rx - 1) * swell + 0.5f),
