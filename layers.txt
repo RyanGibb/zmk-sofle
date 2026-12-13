@@ -144,9 +144,9 @@ RAlt   Super  Alt    Ctrl   Shift   .                   ptr<   ptrv   ptr^   ptr
  .     Undo   Cut    Copy   Paste   .                   scr<   scrv   scr^   scr>    .      .
                              v      v      v     MidBt  LftBt  RgtBt
 
-roller: roll = scroll up/down, press = right button
-joystick: up/down = move the pointer, left/right = back/forward (Alt+Left and
-Alt+Right), press = left button
+roller: roll = scroll up/down, press does nothing
+joystick: left/right = back/forward (Alt+Left and Alt+Right), up/down and press
+do nothing
 
 ptr = move the pointer, scr = scroll. Undo, Cut, Copy and Paste are Ctrl+Z, X, C
 and V. The left home row holds the modifiers, as under ModL, and the buttons
