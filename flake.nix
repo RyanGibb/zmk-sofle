@@ -72,7 +72,12 @@
     });
 
     devShells = forAllSystems (system: {
-      default = zmk-nix.devShells.${system}.default;
+      default = import ./dev-shell.nix {
+        inherit (nixpkgs) lib;
+        pkgs = nixpkgs.legacyPackages.${system};
+        zmkShell = zmk-nix.devShells.${system}.default;
+        inherit (self.packages.${system}) firmware;
+      };
     });
   };
 }
