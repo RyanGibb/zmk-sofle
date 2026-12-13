@@ -190,7 +190,7 @@ Enter and Del are on the right thumb keys, as they are under ModL.
 
 Sys (toggle with NAV + Z; tap Z to leave)
 -----------------------------------------
-Boot    .     BT7    BT8    BT9    BTall                 .      .      .      .      .     Boot
+Boot    .     BT7    BT8    BT9    BTall                 .      .      .      .     Plant  Boot
 Off     .     BT4    BT5    BT6    BTclr                 .      .      .      .      .      .
 Reset  SYS    BT1    BT2    BT3    Power                 .      .      .      .      .     Reset
                             USB    BT0    BLE     .      .      .
@@ -210,4 +210,5 @@ BLE where - and = are. The screen shows the ten profiles in the same layout.
   BTclr      forget the pairing in the current slot
   BTall      forget all ten pairings
   Power      system power key
+  Plant      sow a new plant on the right half's screen
   SYS        leave the Sys layer

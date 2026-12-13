@@ -36,5 +36,23 @@ config EYELASH_STATUS_SCREEN
       The status screen from ZMK's nice_view shield with the battery
       percentage added. On the central half, a Caps Lock marker takes the
       place of the WPM graph, and the five profile circles become ten, laid
-      out like the digits on the Num layer. It replaces the stock screen, so
-      NICE_VIEW_WIDGET_STATUS has to be off.
+      out like the digits on the Num layer. On the other half, a plant grows,
+      roots and all, on a root-atlas plate in place of the balloon and
+      mountain, a new plant on new soil at every start, including waking from
+      deep sleep. It replaces the stock screen, so NICE_VIEW_WIDGET_STATUS
+      has to be off.
+
+config EYELASH_BEHAVIOR_REPLANT
+    bool
+    default y
+    depends on DT_HAS_EYELASH_BEHAVIOR_REPLANT_ENABLED
+
+config EYELASH_ROOTS_GROW_SECONDS
+    int "Seconds awake for a plant on the status screen to grow"
+    default 3600
+    range 1 604800
+    depends on EYELASH_STATUS_SCREEN
+    help
+      How long the plant on the peripheral half's status screen takes to
+      grow, from that half starting or waking from deep sleep. Set it to 30
+      or so to watch plants grow while testing.

@@ -22,11 +22,87 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #include <zmk/ble.h>
 
 #include "peripheral_status.h"
-
-LV_IMG_DECLARE(balloon);
-LV_IMG_DECLARE(mountain);
+#include "roots.h"
 
 static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&widgets);
+
+// Below the status strip, in place of the stock balloon and mountain: a plate
+// from a root atlas, on which a plant grows, roots and all, over
+// CONFIG_EYELASH_ROOTS_GROW_SECONDS. Every start, including waking from deep
+// sleep, sows a new plant on new soil, and so does the &replant behavior.
+// Every redraw is the whole plate drawn afresh at the plant's age. The buffer
+// lives here, not in the widget, because the screen allocates the widget with
+// the central half's struct.
+#define ROOTS_GROW_MS (CONFIG_EYELASH_ROOTS_GROW_SECONDS * 1000)
+// Redraw about 240 times while it grows, but not more often than every 100 ms
+// nor less often than every 15 s.
+#define ROOTS_FRAME_MS CLAMP(ROOTS_GROW_MS / 240, 100, 15000)
+
+static uint32_t roots_seed;
+static int64_t roots_sown_ms; // the uptime when it was sown
+static float roots_end;       // when it is full grown, in its own time
+static lv_obj_t *roots_canvas;
+static lv_timer_t *roots_timer; // while it is growing
+static lv_color_t roots_buf[ROOTS_WIDTH * ROOTS_HEIGHT];
+
+static void roots_plot(void *arg, int x, int y) {
+    // The screen is mounted on its side: the top of the picture is the right
+    // of the panel.
+    roots_buf[x * ROOTS_HEIGHT + (ROOTS_HEIGHT - 1 - y)] = LVGL_FOREGROUND;
+}
+
+// Clears the plate and draws the plant at its present age. Returns whether it
+// is full grown.
+static bool roots_show(void) {
+    for (int i = 0; i < ROOTS_WIDTH * ROOTS_HEIGHT; i++) {
+        roots_buf[i] = LVGL_BACKGROUND;
+    }
+    const int64_t age_ms = k_uptime_get() - roots_sown_ms;
+    const bool grown = age_ms >= ROOTS_GROW_MS;
+    roots_draw(roots_seed, grown ? roots_end : roots_end * age_ms / ROOTS_GROW_MS, roots_plot,
+               NULL);
+    lv_obj_invalidate(roots_canvas);
+    return grown;
+}
+
+static void roots_grow(lv_timer_t *timer) {
+    if (roots_show()) {
+        lv_timer_del(timer);
+        roots_timer = NULL;
+    }
+}
+
+// Sows a new plant on new soil and starts it growing.
+static void roots_sow(void) {
+    roots_seed = sys_rand32_get();
+    roots_sown_ms = k_uptime_get();
+    roots_end = roots_draw(roots_seed, -1, roots_plot, NULL);
+    if (!roots_show() && roots_timer == NULL) {
+        roots_timer = lv_timer_create(roots_grow, ROOTS_FRAME_MS, NULL);
+    }
+}
+
+static void roots_replant_work_cb(struct k_work *work) {
+    if (roots_canvas != NULL) {
+        roots_sow();
+    }
+}
+
+static K_WORK_DEFINE(roots_replant_work, roots_replant_work_cb);
+
+// Called by the &replant behavior, which can run on any thread, so the
+// sowing is left to the display's work queue, where LVGL is driven.
+void eyelash_roots_replant(void) {
+    k_work_submit_to_queue(zmk_display_work_q(), &roots_replant_work);
+}
+
+static void roots_init(lv_obj_t *parent) {
+    roots_canvas = lv_canvas_create(parent);
+    lv_obj_align(roots_canvas, LV_ALIGN_TOP_LEFT, 0, 0);
+    lv_canvas_set_buffer(roots_canvas, roots_buf, ROOTS_HEIGHT, ROOTS_WIDTH,
+                         LV_IMG_CF_TRUE_COLOR);
+    roots_sow();
+}
 
 struct peripheral_status_state {
     bool connected;
@@ -117,10 +193,7 @@ int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
     lv_obj_align(top, LV_ALIGN_TOP_RIGHT, 0, 0);
     lv_canvas_set_buffer(top, widget->cbuf, CANVAS_SIZE, CANVAS_SIZE, LV_IMG_CF_TRUE_COLOR);
 
-    lv_obj_t *art = lv_img_create(widget->obj);
-    bool random = sys_rand32_get() & 1;
-    lv_img_set_src(art, random ? &balloon : &mountain);
-    lv_obj_align(art, LV_ALIGN_TOP_LEFT, 0, 0);
+    roots_init(widget->obj);
 
     sys_slist_append(&widgets, &widget->node);
     widget_battery_status_init();
