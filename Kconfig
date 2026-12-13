@@ -49,10 +49,9 @@ config EYELASH_BEHAVIOR_REPLANT
 
 config EYELASH_ROOTS_GROW_SECONDS
     int "Seconds awake for a plant on the status screen to grow"
-    default 3600
+    default 10
     range 1 604800
     depends on EYELASH_STATUS_SCREEN
     help
       How long the plant on the peripheral half's status screen takes to
-      grow, from that half starting or waking from deep sleep. Set it to 30
-      or so to watch plants grow while testing.
+      grow, from that half starting or waking from deep sleep.
