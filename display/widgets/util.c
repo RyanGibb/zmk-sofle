@@ -5,7 +5,6 @@
  *
  */
 
-#include <stdio.h>
 #include <zephyr/kernel.h>
 #include "util.h"
 
@@ -33,14 +32,7 @@ void draw_battery(lv_obj_t *canvas, const struct status_state *state) {
 
     lv_canvas_draw_rect(canvas, 0, 2, 29, 12, &rect_white_dsc);
     lv_canvas_draw_rect(canvas, 1, 3, 27, 10, &rect_black_dsc);
-
-    // The percentage goes inside the outline in place of the stock fill bar.
-    lv_draw_label_dsc_t label_dsc;
-    init_label_dsc(&label_dsc, LVGL_FOREGROUND, &lv_font_unscii_8, LV_TEXT_ALIGN_CENTER);
-    char text[5] = {};
-    snprintf(text, sizeof(text), state->battery < 100 ? "%d%%" : "%d", MIN(state->battery, 100));
-    lv_canvas_draw_text(canvas, 1, 4, 27, &label_dsc, text);
-
+    lv_canvas_draw_rect(canvas, 2, 4, (state->battery + 2) / 4, 8, &rect_white_dsc);
     lv_canvas_draw_rect(canvas, 30, 5, 3, 6, &rect_white_dsc);
     lv_canvas_draw_rect(canvas, 31, 6, 1, 4, &rect_black_dsc);
 

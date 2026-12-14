@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 
-# The nice!view status screen from ZMK's nice_view shield, with the battery
-# percentage added, a Caps Lock marker in place of the WPM graph, and a plant
-# growing on a root-atlas plate in place of the balloon and mountain.
+# The nice!view status screen from ZMK's nice_view shield, with a Caps Lock
+# marker in place of the WPM graph, and a plant growing on a root-atlas plate
+# in place of the balloon and mountain.
 zephyr_library()
 zephyr_library_include_directories(${CMAKE_SOURCE_DIR}/include)
 zephyr_library_sources(custom_status_screen.c)

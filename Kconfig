@@ -26,15 +26,14 @@ config EYELASH_STATUS_SCREEN
     depends on SHIELD_NICE_VIEW && ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
     depends on !NICE_VIEW_WIDGET_STATUS
     select LV_FONT_MONTSERRAT_16
-    select LV_FONT_UNSCII_8
     select LV_USE_IMG
     select LV_USE_CANVAS
     select LV_FONT_MONTSERRAT_18 if !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
     select LV_FONT_MONTSERRAT_14 if !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
     select ZMK_HID_INDICATORS if !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
     help
-      The status screen from ZMK's nice_view shield with the battery
-      percentage added. On the central half, a Caps Lock marker takes the
+      The status screen from ZMK's nice_view shield, with the charging bolt
+      beside the battery. On the central half, a Caps Lock marker takes the
       place of the WPM graph, and the five profile circles become ten, laid
       out like the digits on the Num layer. On the other half, a plant grows,
       roots and all, on a root-atlas plate in place of the balloon and
