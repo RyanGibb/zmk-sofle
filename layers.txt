@@ -203,7 +203,7 @@ BLE where - and = are. The screen shows the ten profiles in the same layout.
 
   Boot       put that half into bootloader mode for flashing (acts on the half pressed)
   Reset      restart that half (acts on the half pressed)
-  Off        soft off, hold 2 seconds; turns off both halves.
+  Off        soft off; turns off both halves.
              Wake each half by pressing its reset button once.
   BT0-BT9    choose which of ten paired devices to talk to
   USB / BLE  send keystrokes over the cable or over Bluetooth
