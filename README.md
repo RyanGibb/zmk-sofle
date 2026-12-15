@@ -1,41 +1,33 @@
-# Sofle
+# Freumh Sofle
 
-- [中文](README.md)
-- [English](README_EN.md)
+ZMK config for an Eyelash Sofle: a working roller driver, a home-row-mod
+layout, and status screens with a growing plant on the right half.
 
-## 更新列表
+The left half is the one you plug in or pair with ("Freumh Sofle"). Sys (NAV +
+Q, or NUM + P) has ten Bluetooth slots on the digit keys, USB/BLE switching,
+Off and Idle. Press reset to wake it from Off, and any key from Idle, where it
+also goes after an hour without typing.
 
-- 2024/12/21
-  1. 增加zmk-studio支持（只需要刷新左手即可使用）。
-- 2024/10/24
-  1. 修改供电模式，功耗降低。
-  2. 修正RGB供电自动关闭的功能。
-- 2025/3/30 增加睡眠进入时间1小时  增加防抖时间 优化睡眠后功耗 
-- 2025/8/22
-  1. 更新了soft off。当您同时按下 Q、S 和 Z 键并按住 2 秒钟时，键盘将进入深度睡眠状态，无法通过按键唤醒。携带外出时可以使用此功能。激活方式为按一次复位开关。
-  2. 这个月，我还更新了矮轴版本sofle和corne的外壳。框架和底板加厚了，复位开关的开口也进行了调整，可以轻松按下复位开关。目前，我们仍在构思如何设计带有倾斜支架的外壳。如果您仔细检查过 PCB，您会注意到有用于扩展 IO 的预留接口。不知道有没有人能够使用它们，我会尝试一下！
-  3. 右侧键盘屏幕上的GIF动画被移除，这将显著降低右侧键盘的功耗。
+## Layout
 
--2026/6/22 键盘支持DYA STUDIO改键了中文用户联系店主索取中文版DYA STUDIO安装包。这个上位机软件改键比ZMK studio更好用。
+UK QWERTY with a number row. Hold a thumb key and the home row under that hand
+becomes Shift, Ctrl, Alt and Super. NAV has arrows on HJKL. NUM has the digits
+under the left hand and F1-F10 on the top row; from it, M, comma and full stop
+switch to F1-F10, F11-F20 and F21-F24 over the digits. F13 is Compose on the
+computer. Every layer is in `layers.txt`.
 
-> 请更新最新的固件。
->
+Change it live with ZMK Studio (https://zmk.studio) over USB on the left half.
 
-## DYA Studio 运行时功能（new-DYASTDUIO 分支）
+## Flashing
 
-本分支升级到 ZMK 4.1 DYA 固件栈，并启用以下可在 DYA Studio 中在线编辑的功能（仅需刷左手/中央侧）：
+Get the `.uf2` files from the latest Actions build, double-tap a half's reset
+(or Boot on Sys), and copy that half's file onto the drive that appears.
+`settings_reset` wipes pairings and Studio changes.
 
-- **Combos（组合键）**：组合键可按槽位在线配置，支持超时、按层生效等。
-- **Macros（宏）**：在 Studio 中创建/编辑宏，然后在键位图中绑定 `&rmacro <槽位>`。
-- **Tap dance（点按舞蹈）**：在 Studio 中配置单击/双击/三击行为，然后绑定 `&rtd <ID>`。
+With Nix: `nix build .#firmware`, or `nix develop` for `build` and `flash`.
 
-相关配置位于 `boards/shields/eyelash_sofle/eyelash_sofle_left.conf`，模块在 `config/west.yml` 中声明。
+`scripts/firmware-rev` asks the left half, over USB or Bluetooth, which commit
+its firmware was built from (`-dirty` if it had uncommitted changes). Over
+Bluetooth it is also the device's firmware revision.
 
-## 联系我
-
-如需3D打印的模型文件或者键盘有任何异常和故障，请联系380465425@qq.com
-
-## Sofle键位图
-
-![Sofle键位图](keymap-drawer/eyelash_sofle.svg)
-
+Hardware problems: the shop, 380465425@qq.com.

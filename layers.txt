@@ -1,0 +1,175 @@
+Freumh Sofle layers
+===================
+
+Reference for config/eyelash_sofle.keymap. Update it when the keymap changes.
+
+  .  does nothing    v  as the layer below (normally Base)
+  Bottom row: three flat keys, then the two angled thumb keys nearest the middle.
+
+A held thumb layer makes the home row under the same hand the modifiers, so
+take a modifier from the other hand: Ctrl+C is MODR, K and C.
+
+
+Base
+----
+ -      1      2      3      4      5                    6      7      8      9      0      =
+ [      Q      W      E      R      T                    Y      U      I      O      P      ]
+ `      A      S      D      F      G                    H      J      K      L      ;      '
+ \      Z      X      C      V      B                    N      M      ,      .      /      #
+       Esc    Tab    NAV   Space   MODL           MODR   Bksp   NUM   Enter   Del
+
+roller: volume, press = mute
+joystick: up/down = fast forward/rewind, left/right = previous/next track, press = play/pause
+\ and # are the UK keyboard's extra keys.
+
+
+ModL (hold MODL)
+----------------
+ v      v      v      v      v      v                    v      v      v      v      v      v
+ v      v      v      v      v      v                    v      v      v      v      v      v
+ v     Super  Alt    Ctrl   Shift  RAlt                  v      v      v      v      v      v
+ v      v      v      v      v      v                    v      v      v      v      v      v
+        v      v      v      v    (held)          Enter   v     Del     v      v
+
+
+ModR (hold MODR)
+----------------
+ v      v      v      v      v      v                    v      v      v      v      v      v
+ v      v      v      v      v      v                    v      v      v      v      v      v
+ v      v      v      v      v      v                   RAlt   Shift  Ctrl   Alt    Super   v
+ v      v      v      v      v      v                    v      v      v      v      v      v
+        v      v     Esc     v     Tab            (held)  v      v      v      v
+
+
+Nav (hold NAV)
+--------------
+ .      .      .      .      .      .                    .      .      .      .      .      .
+ .     SYS    GAME   MEDIA  MOUSE   .                    .     PgDn   PgUp    .     PrtSc  Ins
+ .     Super  Alt    Ctrl   Shift  RAlt                  <-    down    up     ->    CapsWd ScrLk
+ .     Undo   Cut    Copy   Paste   .                    .     Home   End    Menu   Caps   Pause
+        v      v    (held)   v      v             Enter    v     Del     v      v
+
+The modifiers and Enter and Del are ModL's: NAV turns ModL on too.
+
+roller: screen brightness, press = display toggle key
+joystick: up/down = zoom in/out, left/right = back/forward, press = reset zoom
+
+
+Num (hold NUM)
+--------------
+ v     F1     F2     F3     F4     F5                    F6     F7     F8     F9    F10     v
+ v      =      7      8      9      .                    .     MOUSE  MEDIA  GAME   SYS     v
+ v      0      4      5      6      .                   RAlt   Shift  Ctrl   Alt    Super   v
+ v      -      1      2      3      .                    .    F1-10  F11-20 F21-24   .      v
+        v      v     Esc     v     Tab             v      v    (held)   v      v
+
+roller: screen brightness, press = display toggle key
+joystick: up/down = zoom in/out, left/right = back/forward, press = reset zoom
+M, comma and full stop switch to the F-key layers; tap the same key again for Num.
+The modifiers and Esc and Tab are ModR's: NUM turns ModR on too.
+
+
+F1-10 (hold NUM, tap M)
+-----------------------
+ .      .      .      .      .      .                    .      .      .      .      .      .
+ .      .      F7     F8     F9     .                    .     MOUSE  MEDIA  GAME   SYS     .
+ .     F10     F4     F5     F6     .                   RAlt   Shift  Ctrl   Alt    Super   .
+ .      .      F1     F2     F3     .                    .    F1-10  F11-20 F21-24   .      .
+        .      .      v      .      v              v      v    (held)   v      v
+
+
+F11-20 (hold NUM, tap comma)
+----------------------------
+ .      .      .      .      .      .                    .      .      .      .      .      .
+ .      .     F17    F18    F19     .                    .     MOUSE  MEDIA  GAME   SYS     .
+ .     F20    F14    F15    F16     .                   RAlt   Shift  Ctrl   Alt    Super   .
+ .      .     F11    F12    F13     .                    .    F1-10  F11-20 F21-24   .      .
+        .      .      v      .      v              v      v    (held)   v      v
+
+
+F21-24 (hold NUM, tap full stop)
+--------------------------------
+ .      .      .      .      .      .                    .      .      .      .      .      .
+ .      .      .      .      .      .                    .     MOUSE  MEDIA  GAME   SYS     .
+ .      .     F24     .      .      .                   RAlt   Shift  Ctrl   Alt    Super   .
+ .      .     F21    F22    F23     .                    .    F1-10  F11-20 F21-24   .      .
+        .      .      v      .      v              v      v    (held)   v      v
+
+F13 is Compose on the computer. Letting go of NUM goes back to Base. The roller
+and joystick are as on Num.
+
+
+Game (NAV + W or NUM + O; again to leave)
+-----------------------------------------
+ v      v      v      v      v      v                    v      v      v      v      v      v
+Esc    Tab     Q      W      E      R                    v      v      v      v      v      v
+Del    Shift   A      S      D      F                    v      v      v      v      v      v
+Enter  Ctrl    Z      X      C      V                    v      v      v      v      v      v
+        v      v      v      v     NUM             v      v      v      v      v
+
+
+Mouse (NAV + R or NUM + U; again to leave)
+------------------------------------------
+ .      .      .      .      .      .                    .      .      .      .      .      .
+ .      .      .      .      .      .                    .      .      .      .      .      .
+ .     Super  Alt    Ctrl   Shift  RAlt                 ptr<   ptrv   ptr^   ptr>    .      .
+ .     Undo   Cut    Copy   Paste   .                   scr<   scrv   scr^   scr>    .      .
+        v      v      v     LftBt  Slow           MidBt  RgtBt   v      v      v
+
+Slow: hold for the pointer at a quarter of its speed
+roller: scroll, press does nothing
+joystick: left/right = back/forward, up/down and press do nothing
+
+
+Media (NAV + E or NUM + I; again to leave)
+------------------------------------------
+ .      .      .      .      .      .                    .      .      .      .      .      .
+ .      .      .     Bri-   Bri+    .                    .      .      .      .      .      .
+ .      .     Mute   Vol-   Vol+    .                    .      .      .      .      .      .
+ .     Stop   Play   Prev   Next    .                    .      .      .      .      .      .
+        .      .      v      .      .              .      .      v      .      .
+
+roller and joystick: as on Base
+
+
+Sys (NAV + Q or NUM + P; Q or P to leave)
+-----------------------------------------
+ .      .      .      .      .      .                    .      .      .      .      .      .
+Boot   SYS    BT7    BT8    BT9    BTall                 .    Slower Faster  Plant  SYS    Boot
+Off    BT0    BT4    BT5    BT6    BTclr                 .      .      .      .      .      .
+Reset  Idle   BT1    BT2    BT3    Power                 .      .      .      .      .     Reset
+        .      .     USB     .     BLE                .      .      .      .      .
+
+joystick: does nothing; roller press does nothing
+
+  Boot       put that half into bootloader mode for flashing (acts on the half pressed)
+  Reset      restart that half (acts on the half pressed)
+  Off        turn off both halves; wake each by pressing its reset button once
+  Idle       put both halves to sleep, as after an hour without typing; any key wakes that half
+  BT0-BT9    choose which of ten paired devices to talk to
+  USB / BLE  send keystrokes over the cable or over Bluetooth
+  BTclr      forget the pairing in the current slot
+  BTall      forget all ten pairings (hold for three seconds)
+  Power      system power key
+  Plant      sow a new plant on the right half's screen
+  Slower     the plants live more slowly (a frame every 0.1, 1, 2, 5, 10, 20 or 60 s)
+  Faster     the plants live faster
+  SYS        leave the Sys layer
+
+
+Layer order
+-----------
+Layers stack in this order, top first. For each key the highest layer that is
+on decides: a key is that key, v looks at the next layer down that is on, and
+. does nothing.
+
+  Slow       top, but all v: only slows the pointer
+  Sys        above every held layer, so it blocks them; leave it with Q
+  F21-24, F11-20, F1-10
+             above Num, which they are switched to from
+  Num, Nav, ModR, ModL
+             held layers, above the toggled ones so they still work there;
+             NAV turns ModL on too and NUM turns ModR on, beneath them
+  Media, Mouse, Game
+             toggled layers
+  Base       bottom, always on
