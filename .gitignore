@@ -4,3 +4,5 @@ modules/
 tools/
 .west/
 .omo
+/result
+/result-*

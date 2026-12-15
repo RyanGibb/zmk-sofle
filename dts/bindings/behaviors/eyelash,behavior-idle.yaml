@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+
+description: |
+  Puts both halves to sleep now, as the idle timeout would, so that any key
+  wakes them. It sleeps once the key is let go.
+
+compatible: "eyelash,behavior-idle"
+
+include: zero_param.yaml
