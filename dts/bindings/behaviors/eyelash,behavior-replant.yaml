@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+
+description: |
+  Throws away the plant on the peripheral half's status screen and sows a new
+  one on new soil. It runs on both halves wherever the key is pressed, and does
+  nothing on a half without the plant.
+
+compatible: "eyelash,behavior-replant"
+
+include: zero_param.yaml

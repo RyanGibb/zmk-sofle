@@ -2,11 +2,17 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: zzeneg
+      url-base: https://github.com/zzeneg
   projects:
     - name: zmk
       remote: zmkfirmware
       # main on 6 Dec 2026
       revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
       import: app/west.yml
+    # Raw HID, for telling the computer which layers are on
+    - name: zmk-raw-hid
+      remote: zzeneg
+      revision: 6a37765dfab6197292e7a9f47305dcf87386d56a
   self:
     path: config

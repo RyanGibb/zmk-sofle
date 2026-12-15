@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+
+description: |
+  Makes the plants on the peripheral half's status screen live faster or
+  slower, a step at a time through frames every 0.1, 1, 2, 5, 10, 20 and 60
+  seconds. It runs on both halves wherever the key is pressed, and does
+  nothing on a half without the plant.
+
+compatible: "eyelash,behavior-roots-pace"
+
+include: zero_param.yaml
+
+properties:
+  faster:
+    type: boolean
+    description: Step faster; without it, slower.
